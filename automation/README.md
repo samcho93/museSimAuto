@@ -14,10 +14,13 @@ python3 -m http.server 8000   # 예시: http://localhost:8000/automation/
 
 ## 구성
 
-- `index.html` — 진입 페이지 (상대 경로만 사용)
-- `assets/app.js`, `assets/app.css` — 빌드된 번들 (STEP 메시 내장, 바이너리 파일 없음)
+- `index.html` — 진입 페이지 (상대 경로만 사용, 모델 파일을 app.js보다 먼저 로드)
+- `assets/app.js`, `assets/app.css` — 빌드된 번들 (바이너리 파일 없음)
+- `assets/model-kn.js`, `assets/model-san.js` — 기능사/산업기사 STEP 메시 base64 분리 파일
+  (단일 파일 GitHub 푸시 크기 제한 대응, 전역 `__MODEL_DATA__`로 제공)
 - `src/` — 소스 (공간 버전과 동일, `src/api.ts`만 localStorage 어댑터, `src/main.tsx`는 정적 진입점)
-  - `src/assets/modelData.ts` — 기능사/산업기사 STEP 메시(kn.bin·san.bin) base64 내장
+  - `src/assets/modelDataKn.ts`·`modelDataSan.ts` — 기능사/산업기사 STEP 메시(kn.bin·san.bin) base64 내장
+    (푸시 크기 제한 대응으로 장비별 분리, `modelData.ts`가 집계)
   - `src/assets/pbrData.ts` — PBR 스캔 텍스처 jpg 6개 base64 data URI 내장
   - 바이너리 원본은 `webAutoMan-reference/models/`에 있으며, 이 폴더에는 UTF-8 텍스트만 둔다
     (GitHub 푸시 도구가 텍스트 파일만 올릴 수 있기 때문)
