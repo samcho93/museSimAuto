@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>museSimAuto — 실기 시뮬레이터 모음</title>
+<style>
+  :root{--ivory:#f7efdd;--paper:#fffaf0;--ink:#22304d;--muted:#6b7280;--coral:#f0643c;--amber:#e89a35;--teal:#1f8a7a;--line:#e8dcc3}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif;background:linear-gradient(180deg,#f3e7cf,#f7efdd 40%);color:var(--ink)}
+  header{max-width:1080px;margin:0 auto;padding:48px 20px 8px}
+  .badge{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;letter-spacing:.04em}
+  h1{font-size:clamp(28px,4.5vw,44px);margin:16px 0 8px;line-height:1.2}
+  .sub{color:var(--muted);font-size:16px;line-height:1.6;margin:0}
+  main{max-width:1080px;margin:0 auto;padding:28px 20px 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  a.card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px;text-decoration:none;color:inherit;box-shadow:0 10px 28px rgba(34,48,77,.08);transition:transform .15s,box-shadow .15s}
+  a.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(34,48,77,.14)}
+  .tag{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;color:#fff}
+  .t1{background:var(--coral)} .t2{background:var(--amber)} .t3{background:var(--teal)} .t4{background:var(--ink)}
+  .card h2{font-size:20px;margin:14px 0 8px;line-height:1.35}
+  .card p{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 16px}
+  .go{font-weight:800;color:var(--coral);font-size:14px}
+  footer{max-width:1080px;margin:0 auto;padding:0 20px 44px;color:var(--muted);font-size:13px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">museSimAuto</span>
+  <h1>실기 시뮬레이터 작업실</h1>
+  <p class="sub">전기기능사 · 자동화설비 · PLC · 시퀀스/유공압, 네 가지 실습을 한곳에서 실행합니다. 작업 상태는 브라우저에 저장됩니다.</p>
+</header>
+<main>
+  <a class="card" href="./electric/">
+    <span class="tag t1">전기기능사</span>
+    <h2>전기기능사 실기 3D 시뮬레이터</h2>
+    <p>공개문제 1~18번의 기구 부착, 주·보조회로 배선, 벨테스트, 배관, 입선·결선, 동작 시험까지 8단계를 3D 작업실에서 연습합니다.</p>
+    <span class="go">실행하기 →</span>
+  </a>
+  <a class="card" href="./automation/">
+    <span class="tag t2">자동화설비</span>
+    <h2>자동화설비 실기 3D 시뮬레이터</h2>
+    <p>기능사·산업기사 실습장비를 MELSEC-Q 래더로 구동합니다. 공급·가공·컨베이어·취출·서보 리프트·저장 창고와 검정형 과제 4개를 연습합니다.</p>
+    <span class="go">실행하기 →</span>
+  </a>
+  <a class="card" href="./plc/">
+    <span class="tag t3">PLC</span>
+    <h2>PLC 3D 시뮬레이터 (자격증형)</h2>
+    <p>스마트공장 실습장비의 매거진 공급, 컨베이어, 비전 검사, 협동로봇 배치를 래더 로직과 I/O 상태로 조작하고 확인합니다.</p>
+    <span class="go">실행하기 →</span>
+  </a>
+  <a class="card" href="./sequence-pneumatic/">
+    <span class="tag t4">시퀀스 · 유공압</span>
+    <h2>시퀀스·유공압 실습 시뮬레이터</h2>
+    <p>시퀀스 예제 129종을 그리고 검증·실행하고, 유공압 문제 60개를 3D 작업대에서 배치·배관·배선·검사합니다. 전기-공압 연동 실습도 됩니다.</p>
+    <span class="go">실행하기 →</span>
+  </a>
+</main>
+<footer>
+  각 시뮬레이터는 정적 파일로 동작하며, 진행 상태는 이 브라우저의 localStorage에 저장됩니다. 실제 장비·GX Simulator2 등 외부 연동은 포함되지 않습니다.
+</footer>
+</body>
+</html>
