@@ -516,11 +516,217 @@ input[type=number]{width:76px;min-height:34px;background:var(--panel2);border:1p
 @media (prefers-reduced-motion:reduce){
   #statusPill.alarm #statusDot,.got-alarm.on{animation:none}
 }
+
+/* ===== 대문 · 필기 이론 · 모의고사 ===== */
+body[data-screen="gate"] #toolbar,body[data-screen="gate"] #layout,
+body[data-screen="theory"] #toolbar,body[data-screen="theory"] #layout,
+body[data-screen="exam"] #toolbar,body[data-screen="exam"] #layout{display:none}
+#screenGate,#screenTheory,#screenExam{display:none;flex:1;min-height:0;overflow-y:auto}
+body[data-screen="gate"] #screenGate{display:block}
+body[data-screen="theory"] #screenTheory{display:flex;flex-direction:column;overflow:hidden}
+body[data-screen="exam"] #screenExam{display:block}
+.home-btn{min-height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--accent);
+  background:var(--accent-d);color:#a7f0e6;font-weight:800;white-space:nowrap}
+.home-btn:hover{filter:brightness(1.25)}
+.screen-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:8px 14px;background:linear-gradient(180deg,#171e26,#12181f);border-bottom:1px solid var(--line)}
+.screen-bar .sb-title{font-weight:800;font-size:15px}
+.screen-bar .sb-sub{color:var(--dim);font-size:12px}
+
+/* 대문 */
+.gate-wrap{max-width:1060px;margin:0 auto;padding:34px 18px 60px}
+.gate-kicker{color:var(--accent);font-weight:800;letter-spacing:.14em;font-size:12px}
+.gate-title{font-size:clamp(28px,5vw,44px);font-weight:900;line-height:1.18;margin:8px 0 6px}
+.gate-sub{color:var(--sub);font-size:15px;line-height:1.6;max-width:760px}
+.gate-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0 22px}
+.gate-card{text-align:left;background:linear-gradient(160deg,var(--panel2),var(--panel));
+  border:1px solid var(--line2);border-radius:16px;padding:22px 20px;color:var(--text);
+  display:flex;flex-direction:column;gap:8px;min-height:210px;transition:border-color .15s,transform .15s}
+.gate-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.gate-card .gc-tag{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--accent)}
+.gate-card h2{margin:0;font-size:22px;font-weight:900}
+.gate-card p{margin:0;color:var(--sub);line-height:1.6;font-size:13.5px;flex:1}
+.gate-card .gc-meta{font-size:12.5px;color:var(--yellow);font-weight:700}
+.gate-card .gc-go{font-weight:800;color:var(--accent)}
+.gate-info{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;line-height:1.75;color:var(--sub);font-size:13.5px}
+.gate-info b{color:var(--text)}
+.gate-info a{color:var(--blue)}
+.gate-info table{border-collapse:collapse;margin:10px 0;width:100%}
+.gate-info th,.gate-info td{border:1px solid var(--line);padding:7px 10px;text-align:left;font-size:13px}
+.gate-info th{background:var(--panel2);color:var(--text)}
+@media(max-width:820px){.gate-cards{grid-template-columns:1fr}.gate-card{min-height:0}}
+
+/* 이론 책 */
+#bookStage{flex:1;min-height:0;overflow-y:auto;padding:22px 14px 10px;
+  background:radial-gradient(1200px 600px at 50% -10%,#1b2530,#0c0f12)}
+.book-spread{display:flex;justify-content:center;align-items:stretch;max-width:1180px;margin:0 auto;
+  filter:drop-shadow(0 18px 34px rgba(0,0,0,.55))}
+.book-page{flex:1 1 0;min-width:0;background:linear-gradient(180deg,#fdfbf4,#f6f1e2);color:#23272e;
+  padding:30px 34px 44px;position:relative;font-size:14.5px;line-height:1.72;min-height:640px}
+.book-page.left{border-radius:14px 4px 4px 14px;box-shadow:inset -28px 0 34px -22px rgba(90,70,30,.45)}
+.book-page.right{border-radius:4px 14px 14px 4px;box-shadow:inset 28px 0 34px -22px rgba(90,70,30,.45)}
+.book-page.single{border-radius:14px;max-width:640px;box-shadow:inset 0 0 0 1px rgba(90,70,30,.15)}
+.book-spine{width:14px;flex:none;background:linear-gradient(90deg,#d9cfb4,#b7a97f 45%,#8f815c 55%,#cbbd97)}
+.bp-head{display:flex;justify-content:space-between;gap:10px;color:#8a7c55;font-size:11.5px;font-weight:700;
+  letter-spacing:.06em;border-bottom:1px solid #e2d8bc;padding-bottom:8px;margin-bottom:16px}
+.bp-foot{position:absolute;left:34px;right:34px;bottom:16px;display:flex;justify-content:space-between;
+  color:#9a8c66;font-size:11.5px;border-top:1px solid #e2d8bc;padding-top:8px}
+.book-page h1{font-size:27px;line-height:1.3;margin:6px 0 10px;font-weight:900;color:#1c2733}
+.book-page h2{font-size:19px;margin:20px 0 8px;font-weight:900;color:#14532d}
+.book-page h2:first-of-type{margin-top:8px}
+.book-page h3{font-size:15.5px;margin:16px 0 6px;font-weight:800;color:#0f5f56}
+.book-page p{margin:8px 0}
+.book-page ul{margin:6px 0 10px;padding-left:20px}
+.book-page li{margin:4px 0}
+.book-page .lead{font-size:15.5px;color:#3c4654}
+.cover-art{margin:22px 0;border-radius:12px;overflow:hidden;border:1px solid #d9cfb4;background:#fff;padding:10px}
+.cover-art svg{width:100%;height:auto;display:block}
+.fig-box{margin:16px 0;background:#fff;border:1px solid #e0d5b8;border-radius:12px;padding:14px 14px 8px}
+.fig-box svg{width:100%;height:auto;display:block}
+.fig-cap{text-align:center;font-size:12.5px;color:#6d5f3a;font-weight:700;margin:8px 0 6px}
+.fig-ctrl{display:flex;align-items:center;gap:10px;margin:6px 2px 10px;font-size:12.5px;font-weight:700;color:#0f5f56}
+.fig-ctrl input[type=range]{flex:1;accent-color:#0f766e}
+.fig-ctrl output{font-family:var(--mono);min-width:86px;text-align:right;color:#14532d}
+.key-box{background:#eef7ee;border:1px solid #b9dcbc;border-left:5px solid #2e9e5b;border-radius:10px;
+  padding:12px 16px;margin:16px 0}
+.key-box .kb-t{font-weight:900;color:#14532d;margin-bottom:6px}
+.key-box .formula{font-family:var(--mono);font-size:13.5px;background:#fff;border:1px dashed #9fc7a6;
+  border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.trap-box{background:#fdf1ec;border:1px solid #f0c4b2;border-left:5px solid #e0653a;border-radius:10px;
+  padding:12px 16px;margin:16px 0}
+.trap-box .kb-t{font-weight:900;color:#9a3d17;margin-bottom:6px}
+.toc-item{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;
+  border-bottom:1px dotted #cbbd97;padding:9px 2px;color:#23272e;font-size:14.5px}
+.toc-item:hover{color:#0f5f56}
+.toc-item .toc-no{font-family:var(--mono);font-weight:800;color:#0f766e;min-width:34px}
+.toc-item .toc-pg{margin-left:auto;color:#9a8c66;font-size:12px;white-space:nowrap}
+.toc-item .toc-read{color:#2e9e5b;font-weight:800;font-size:12px;white-space:nowrap}
+.practice-q{background:#fff;border:1px solid #e0d5b8;border-radius:12px;padding:14px 16px;margin:14px 0}
+.practice-q .pq-t{font-weight:800;margin-bottom:10px}
+.practice-q .pq-opt{display:block;width:100%;text-align:left;background:#fbf8ee;border:1px solid #e2d8bc;
+  border-radius:9px;padding:9px 12px;margin:6px 0;color:#23272e;font-size:14px}
+.practice-q .pq-opt:hover{border-color:#0f766e}
+.practice-q .pq-opt.correct{background:#e3f5e6;border-color:#2e9e5b;font-weight:800}
+.practice-q .pq-opt.wrong{background:#fde8e2;border-color:#e0653a}
+.practice-q .pq-exp{display:none;margin-top:10px;background:#eef4fb;border:1px solid #bfd6ee;
+  border-radius:9px;padding:10px 12px;font-size:13.5px;line-height:1.65}
+.practice-q.answered .pq-exp{display:block}
+#bookNav{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:#12181f;border-top:1px solid var(--line)}
+#bookNav button{min-height:40px;padding:0 20px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--panel3);font-weight:800;color:var(--text)}
+#bookNav button:disabled{opacity:.35;cursor:default}
+#bookPageInfo{color:var(--sub);font-weight:700;font-size:13px;min-width:110px;text-align:center}
+@media(max-width:860px){
+  .book-page{padding:22px 20px 44px;min-height:560px}
+  .bp-foot{left:20px;right:20px}
+}
+
+/* 모의고사 */
+.exam-wrap{max-width:1240px;margin:0 auto;padding:22px 16px 70px}
+.exam-intro{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  line-height:1.75;color:var(--sub);font-size:13.5px;margin-bottom:18px}
+.exam-intro b{color:var(--text)} .exam-intro a{color:var(--blue)}
+.round-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.round-card{text-align:left;background:linear-gradient(160deg,var(--panel2),var(--panel));
+  border:1px solid var(--line2);border-radius:14px;padding:18px;color:var(--text);display:flex;flex-direction:column;gap:6px}
+.round-card:hover{border-color:var(--accent)}
+.round-card h3{margin:0;font-size:19px;font-weight:900}
+.round-card .rc-meta{color:var(--sub);font-size:12.5px;line-height:1.6}
+.round-card .rc-best{font-weight:800;color:var(--yellow);font-size:13px}
+.round-card .rc-draft{font-weight:800;color:var(--orange);font-size:13px}
+.round-card .rc-pass{color:var(--green)} .round-card .rc-fail{color:var(--red)}
+.exam-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start;max-width:1280px;margin:0 auto;padding:18px 16px 70px}
+.paper{background:#fdfcf7;color:#1d2126;border-radius:6px;padding:34px 38px 44px;
+  box-shadow:0 14px 34px rgba(0,0,0,.5);font-size:14.5px;line-height:1.65}
+.paper-head{text-align:center;border-bottom:3px double #333;padding-bottom:16px;margin-bottom:14px}
+.paper-head .ph-kicker{font-size:12px;letter-spacing:.3em;color:#555;font-weight:700}
+.paper-head h1{font-size:25px;margin:6px 0 4px;font-weight:900}
+.paper-head .ph-sub{color:#444;font-size:13px}
+.paper-meta{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;margin:12px 0;
+  border:1px solid #bbb;padding:10px 14px;font-size:13px;background:#fff}
+.paper-meta label{display:flex;align-items:center;gap:8px;font-weight:700}
+.paper-meta input{border:0;border-bottom:1px solid #888;background:transparent;color:#1d2126;
+  padding:3px 4px;width:150px;font-size:14px}
+.paper-meta input:focus{outline:none;border-bottom-color:#0f766e}
+.paper-notice{border:1px solid #bbb;background:#fff;padding:12px 16px;font-size:12.5px;line-height:1.7;margin-bottom:18px}
+.paper-notice b{display:block;margin-bottom:4px}
+.subj-head{margin:26px 0 12px;padding:9px 14px;background:#1c2733;color:#fff;border-radius:6px;
+  font-weight:900;font-size:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.subj-head small{font-weight:600;color:#bcd}
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 34px}
+.exam-q{padding:12px 10px;border-radius:8px;scroll-margin-top:76px}
+.exam-q.unanswered{background:#fff7e6;box-shadow:inset 0 0 0 1px #f0d9a8}
+.exam-q .eq-t{font-weight:700;margin-bottom:8px}
+.exam-q .eq-no{font-weight:900;color:#0f5f56;margin-right:4px}
+.exam-q .eq-opt{display:flex;gap:8px;width:100%;text-align:left;background:none;border:1px solid transparent;
+  border-radius:8px;padding:6px 9px;color:#1d2126;font-size:14px;line-height:1.55}
+.exam-q .eq-opt:hover{background:#f1f6f3;border-color:#cfe3d8}
+.exam-q .eq-opt .mark{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #777;
+  display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:#fff}
+.exam-q .eq-opt.picked{background:#e3f5e6;border-color:#2e9e5b;font-weight:700}
+.exam-q .eq-opt.picked .mark{background:#14532d;border-color:#14532d;color:#fff}
+.omr{position:sticky;top:64px;background:#fdfcf7;color:#1d2126;border-radius:8px;padding:16px 14px;
+  box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.omr h3{margin:0 0 4px;font-size:15px;font-weight:900;text-align:center;letter-spacing:.2em}
+.omr .omr-sub{text-align:center;font-size:11.5px;color:#666;margin-bottom:10px}
+.omr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 6px}
+.omr-cell{display:flex;align-items:center;gap:2px;padding:2px 1px;border-radius:5px;min-width:0}
+.omr-cell.unanswered{background:#fde8e2}
+.omr-cell .omr-no{font-size:10.5px;font-weight:800;width:16px;flex:none;text-align:right;color:#555;cursor:pointer}
+.omr-cell button{width:15px;height:15px;flex:none;padding:0;border-radius:50%;border:1.2px solid #999;background:#fff;
+  font-size:9px;font-weight:800;color:#666;display:inline-flex;align-items:center;justify-content:center}
+.omr-cell button.on{background:#1d2126;color:#fff;border-color:#1d2126}
+.omr-legend{margin-top:10px;font-size:11.5px;color:#666;line-height:1.6}
+.exam-timer{font-family:var(--mono);font-weight:900;font-size:17px;color:var(--yellow)}
+.exam-timer.low{color:var(--red)}
+.submit-btn{min-height:38px;padding:0 20px;border-radius:9px;border:1px solid #1f7a44;
+  background:#14532d;color:#c9f7da;font-weight:900}
+.ghost-btn{min-height:38px;padding:0 16px;border-radius:9px;border:1px solid var(--line2);
+  background:var(--panel3);color:var(--text);font-weight:700}
+.result-card{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:24px;margin-bottom:18px}
+.result-card h2{margin:0 0 6px;font-size:24px;font-weight:900}
+.score-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.score-cell{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.score-cell .sc-lab{color:var(--sub);font-size:12px;font-weight:700}
+.score-cell .sc-val{font-size:27px;font-weight:900;margin:4px 0}
+.score-cell .sc-sub{font-size:12px;color:var(--dim)}
+.score-cell.bad .sc-val{color:var(--red)} .score-cell.good .sc-val{color:var(--green)}
+.pass-banner{font-size:19px;font-weight:900;padding:13px 16px;border-radius:12px;text-align:center}
+.pass-banner.pass{background:#123a22;color:#8df0b2;border:1px solid #1f7a44}
+.pass-banner.fail{background:#3d1616;color:#ffb3b3;border:1px solid #8a3434}
+.exp-q{background:#fff;border:1px solid #e0d5b8;border-radius:12px;padding:14px 16px;margin:12px 0;color:#23272e}
+.exp-q .eq-t{font-weight:800;margin-bottom:8px}
+.exp-q .exp-opt{padding:5px 9px;border-radius:7px;font-size:14px}
+.exp-q .exp-opt.ans{background:#e3f5e6;font-weight:800}
+.exp-q .exp-opt.mine-wrong{background:#fde8e2}
+.exp-q .exp-body{margin-top:10px;background:#eef4fb;border:1px solid #bfd6ee;border-radius:9px;
+  padding:10px 12px;font-size:13.5px;line-height:1.65}
+.exp-q .exp-verdict{font-weight:900}
+.exp-q .exp-verdict.ok{color:#1c7a3d}.exp-q .exp-verdict.no{color:#c23b22}
+.modal-back{position:fixed;inset:0;background:rgba(4,8,12,.72);z-index:60;display:none;
+  align-items:center;justify-content:center;padding:18px}
+.modal-back.on{display:flex}
+.modal{background:var(--panel2);border:1px solid var(--line2);border-radius:16px;max-width:440px;width:100%;
+  padding:24px;line-height:1.7}
+.modal h3{margin:0 0 10px;font-size:19px;font-weight:900}
+.modal .m-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+@media(max-width:1020px){
+  .exam-layout{grid-template-columns:1fr}
+  .omr{position:static}
+  .omr-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:760px){
+  .q-grid{grid-template-columns:1fr}
+  .paper{padding:24px 18px 36px}
+  .omr-grid{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
-<body>
+<body data-screen="gate">
 
 <header id="toolbar">
+  <button class="home-btn" type="button" data-goto="gate">⌂ 대문으로</button>
   <div class="tb-group">
     <div id="statusPill"><span id="statusDot"></span><span id="statusText">대기 중</span></div>
     <button class="op-btn" id="btnStart" type="button"><span class="led" id="ledStart"></span>START</button>
@@ -899,6 +1105,99 @@ input[type=number]{width:76px;min-height:34px;background:var(--panel2);border:1p
     </div>
   </section>
 </main>
+
+<!-- ======== 대문 ======== -->
+<section id="screenGate" aria-label="대문">
+  <div class="gate-wrap">
+    <div class="gate-kicker">SMART FACTORY · 스마트공장산업기사</div>
+    <h1 class="gate-title">실기 3D 시뮬레이터와<br>필기 이론·모의고사를 한곳에서</h1>
+    <p class="gate-sub">자격증형 재질 판정 장비(공급 실린더·컨베이어·비전·로봇 배치)를 그대로 운전해 보는 실기 시뮬레이터와,
+      Q-net 출제기준에 맞춘 필기 이론서·모의고사 20회를 함께 공부할 수 있습니다.</p>
+    <div class="gate-cards">
+      <button class="gate-card" type="button" data-goto="sim">
+        <span class="gc-tag">실기</span>
+        <h2>3D 시뮬레이터</h2>
+        <p>START 한 번으로 공급 → 컨베이어 이송 → 센서·비전 판정 → 로봇 픽업·배치까지 자동 운전 사이클을 돌려 보고,
+           PLC 래더·GOT HMI·비전 카메라·I/O를 실시간으로 확인합니다.</p>
+        <span class="gc-meta" id="gateSimMeta">자격증형 (재질 판정) · UR3e / HCR-3A</span>
+        <span class="gc-go">시뮬레이터 열기 →</span>
+      </button>
+      <button class="gate-card" type="button" data-goto="theory">
+        <span class="gc-tag">필기 이론</span>
+        <h2>이론서</h2>
+        <p>자동제어 · 네트워크 일반 · 스마트공장 시스템 3과목, 출제기준 세부항목 20장을 책 펼침 화면으로 읽습니다.
+           그림·공식 박스·자주 틀리는 포인트·장 끝 연습문제 포함.</p>
+        <span class="gc-meta" id="gateTheoryMeta">읽은 장 0 / 20</span>
+        <span class="gc-go">이론서 펼치기 →</span>
+      </button>
+      <button class="gate-card" type="button" data-goto="exam">
+        <span class="gc-tag">필기 모의고사</span>
+        <h2>모의고사 20회</h2>
+        <p>실제 시험지 형식으로 60문항·90분. 보기 클릭과 OMR 마킹이 연동되고, 제출하면 과목별 점수·과락/합격 판정과 해설지를 보여 줍니다.</p>
+        <span class="gc-meta" id="gateExamMeta">응시 기록 없음</span>
+        <span class="gc-go">모의고사 목록 →</span>
+      </button>
+    </div>
+    <div class="gate-info">
+      <b>시험 안내 (Q-net 출제기준)</b>
+      <table>
+        <tr><th>종목</th><td>스마트공장산업기사 (필기)</td><th>출제기준 적용기간</th><td>2026.1.1 ~ 2028.12.31</td></tr>
+        <tr><th>시험 형태</th><td>객관식 60문항 · 1시간 30분</td><th>합격기준</th><td>과목당 40점 이상, 전과목 평균 60점 이상</td></tr>
+      </table>
+      <table>
+        <tr><th>과목</th><th>문항</th><th>주요 출제 범위</th></tr>
+        <tr><td>1. 자동제어</td><td>20</td><td>PLC제어특수모듈 프로그램 개발, HMI프로그램개발, 전기전자장치조립, 센서활용기술, 모터 제어</td></tr>
+        <tr><td>2. 네트워크 일반</td><td>20</td><td>응용SW 기초 기술 활용, 네트워크 보안 운영, NW 운영관리</td></tr>
+        <tr><td>3. 스마트공장 시스템</td><td>20</td><td>스마트센서활용설계, 로봇협업설계, 데이터 수집 장치 설치, 공기압제어, 제조 정보 시스템 설치</td></tr>
+      </table>
+      <p>출처: Q-net 종목 정보 — <a href="https://www.q-net.or.kr/crf005.do?id=crf00503s02&gSite=Q&gId=&jmCd=9772&jmInfoDivCcd=B0" target="_blank" rel="noopener">스마트공장산업기사 출제기준·공개 예시문제</a> (2026-12-27 확인).</p>
+      <p><b>예상문제 고지:</b> 신설 종목이라 공개된 기출이 적습니다. 이 이론서와 모의고사의 문제는 기출 복사본이 아니라,
+        위 출제기준의 세부항목·세세항목을 근거로 만든 <b>예상·변형 문제</b>입니다. 실제 시험 문항과 다를 수 있으니 출제기준 원문과 함께 공부하세요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 필기 이론 ======== -->
+<section id="screenTheory" aria-label="필기 이론서">
+  <div class="screen-bar">
+    <button class="home-btn" type="button" data-goto="gate">⌂ 대문으로</button>
+    <span class="sb-title">스마트공장산업기사 필기 이론서</span>
+    <span class="sb-sub">출제기준 2026.1.1~2028.12.31 · 예상·변형 문제 수록</span>
+    <span class="grow"></span>
+    <button class="ghost-btn" type="button" id="btnBookToc">목차</button>
+  </div>
+  <div id="bookStage"><div class="book-spread" id="bookSpread"></div></div>
+  <div id="bookNav">
+    <button type="button" id="btnBookPrev">← 이전</button>
+    <span id="bookPageInfo">1 / 1</span>
+    <button type="button" id="btnBookNext">다음 →</button>
+  </div>
+</section>
+
+<!-- ======== 필기 모의고사 ======== -->
+<section id="screenExam" aria-label="필기 모의고사">
+  <div class="screen-bar">
+    <button class="home-btn" type="button" data-goto="gate">⌂ 대문으로</button>
+    <span class="sb-title" id="examBarTitle">스마트공장산업기사 필기 모의고사</span>
+    <span class="sb-sub" id="examBarSub">60문항 · 90분 · 과목당 40점·평균 60점 합격</span>
+    <span class="grow"></span>
+    <span class="exam-timer" id="examTimer" hidden>90:00</span>
+    <button class="ghost-btn" type="button" id="btnExamList" hidden>목록</button>
+    <button class="submit-btn" type="button" id="btnExamSubmit" hidden>제출</button>
+  </div>
+  <div id="examBody"></div>
+</section>
+
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">제출하시겠습니까?</h3>
+    <div id="modalText"></div>
+    <div class="m-btns">
+      <button class="ghost-btn" type="button" id="modalCancel">취소</button>
+      <button class="submit-btn" type="button" id="modalOk">제출</button>
+    </div>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -4333,18 +4632,22 @@ function loop(now){
   var steps=Math.max(1,Math.ceil(dt/0.016));
   for(var i=0;i<steps;i++) simStep(dt/steps);
   if(visionFlashT>0) visionFlashT=Math.max(0,visionFlashT-dtReal);
-  update3D(dtReal);
-  setBuzzer(!!IO.Y.Y2B);
-  drawCam();                       // 비전 영상 매 프레임 (30fps) — Mini PC 텍스처 동기화
-  gotTick+=dtReal;
-  if(gotTick>0.05){ gotTick=0; drawGotScreen(); }   // 3D GOT 화면 20fps
-  if(controls) controls.update();
-  if(renderer) renderer.render(scene,camera);
-  uiTick+=dtReal;
-  if(uiTick>0.04){
-    uiTick=0;
-    updateLamps(); updateLadder(); updateNodes(); updateTeach();
-    updateDiDo(); updateStatus(); updateJointReadout();
+  /* 대문·이론·모의고사 화면에서는 시뮬레이션 상태만 유지하고 렌더링을 쉰다 */
+  var simVisible=document.body.getAttribute("data-screen")==="sim";
+  if(simVisible){
+    update3D(dtReal);
+    setBuzzer(!!IO.Y.Y2B);
+    drawCam();                     // 비전 영상 매 프레임 (30fps) — Mini PC 텍스처 동기화
+    gotTick+=dtReal;
+    if(gotTick>0.05){ gotTick=0; drawGotScreen(); }   // 3D GOT 화면 20fps
+    if(controls) controls.update();
+    if(renderer) renderer.render(scene,camera);
+    uiTick+=dtReal;
+    if(uiTick>0.04){
+      uiTick=0;
+      updateLamps(); updateLadder(); updateNodes(); updateTeach();
+      updateDiDo(); updateStatus(); updateJointReadout();
+    }
   }
 }
 function init(){
@@ -4373,5 +4676,1512 @@ function init(){
   document.head.appendChild(s);
 }
 setTimeout(init,0);
+</script>
+<script>
+"use strict";
+/* ================================================================
+   스마트공장산업기사 필기 — 이론서 · 모의고사 모듈
+   출제기준: Q-net 스마트공장산업기사 (2026.1.1~2028.12.31)
+   문제는 출제기준 세부항목 기반 예상·변형 문제 (기출 복사 아님)
+================================================================ */
+var SF_SUBJECTS=[
+ {name:"자동제어",desc:"PLC제어특수모듈 프로그램 개발 · HMI프로그램개발 · 전기전자장치조립 · 센서활용기술 · 모터 제어"},
+ {name:"네트워크 일반",desc:"응용SW 기초 기술 활용 · 네트워크 보안 운영 · NW 운영관리"},
+ {name:"스마트공장 시스템",desc:"스마트센서활용설계 · 로봇협업설계 · 데이터 수집 장치 설치 · 공기압제어 · 제조 정보 시스템 설치"}
+];
+var SF_CHAPTERS=[
+/* ---------- 제1과목 자동제어 ---------- */
+{s:0,t:"제어 기초이론과 전달함수",sub:"PLC제어특수모듈 프로그램 개발",
+ intro:"자동제어는 목표값과 현재값의 차이를 줄이도록 조작량을 조절하는 기술이다. 시스템을 전달함수로 표현하면 시간 응답과 주파수 응답을 수식으로 예측할 수 있으며, 이는 PLC의 PID·아날로그 제어를 이해하는 바탕이 된다.",
+ secs:[["개루프와 폐루프, 피드백",[
+   "개루프 제어는 출력이 입력에 영향을 주지 않는 방식(세탁기 타이머 등), 폐루프 제어는 출력을 측정해 목표값과 비교하는 피드백 방식이다.",
+   "피드백의 기본 요소는 검출부(센서), 비교부, 조절부(컨트롤러), 조작부(액추에이터)이다.",
+   "목표값과 현재값의 차이를 편차(오차)라 하며, 조절부는 편차를 줄이는 방향으로 조작량을 출력한다.",
+   "서보 기구는 위치·속도 등 기계적 변위를 추종하고, 프로세스 제어는 온도·압력·유량 같은 공정량을 일정하게 유지한다."]],
+  ["전달함수와 시간 응답",[
+   "전달함수 G(s)는 초기조건 0에서 출력의 라플라스 변환을 입력의 라플라스 변환으로 나눈 값이다.",
+   "1차 지연 요소 G(s)=K/(Ts+1)에서 K는 이득(정상상태 도달값의 비율), T는 시정수이다.",
+   "단위 계단 입력에 대한 1차 지연 응답은 시정수 T가 지날 때 최종값의 약 63.2%에 도달하고, 4T~5T에서 사실상 정상상태로 본다.",
+   "적분 요소 K/s는 입력이 일정하면 출력이 시간에 비례해 증가하고, 미분 요소 Ks는 입력의 변화율에 비례한다.",
+   "2차 시스템은 감쇠비 ζ와 고유진동수 ωn으로 특성이 결정되며, ζ<1이면 오버슈트를 동반한 진동 응답이 된다."]],
+  ["주파수 응답과 PID",[
+   "주파수 응답은 정현파 입력에 대한 출력의 진폭비(이득)와 위상차를 주파수별로 나타낸 것으로, 보드 선도(Bode plot)로 표현한다.",
+   "이득은 dB=20·log₁₀(출력 진폭/입력 진폭)으로 표시하고, 차단주파수는 이득이 -3dB가 되는 지점이다.",
+   "P(비례) 동작은 편차에 비례한 조작량을 내며 잔류 편차(오프셋)가 남을 수 있다.",
+   "I(적분) 동작은 편차의 누적에 비례해 오프셋을 없애고, D(미분) 동작은 편차의 변화율에 반응해 과도 응답을 개선한다."]]],
+ fig:["step","그림 1-1  1차 지연 요소의 계단 응답과 시정수 (슬라이더로 시정수 T를 바꿔 보세요)"],
+ formula:"G(s) = K / (Ts + 1)      y(t) = K(1 − e^(−t/T))      이득[dB] = 20·log₁₀(출력/입력)",
+ key:["시정수 T에서 최종값의 63.2%, 5T에서 약 99.3% 도달","오프셋 제거는 I 동작, 변화율 반응은 D 동작"],
+ trap:["시정수가 클수록 응답이 빠르다고 착각하기 쉽다 — 시정수가 클수록 느리게 도달한다.",
+       "이득 K와 시정수 T를 혼동하지 말 것. K는 도달 높이, T는 도달 속도다."]},
+{s:0,t:"PLC의 구성과 특수모듈 인터페이스",sub:"PLC제어특수모듈 프로그램 개발",
+ intro:"PLC(프로그래머블 로직 컨트롤러)는 입력 신호를 받아 프로그램대로 판단하고 출력을 내는 산업용 컨트롤러다. 아날로그·위치결정·통신 같은 특수모듈은 버퍼메모리(공유 메모리)를 통해 CPU와 데이터를 주고받는다.",
+ secs:[["PLC의 구성 요소",[
+   "기본 구성은 전원부, CPU부, 입출력부, 메모리부이며, 프로그램은 보통 플래시 메모리·EEPROM 등 비휘발성 메모리에 저장된다.",
+   "입력부는 센서·스위치 신호를 절연(포토커플러 등)해 내부 신호로 바꾸고, 출력부는 릴레이·트랜지스터·트라이액 방식으로 부하를 구동한다.",
+   "릴레이 출력은 AC/DC 부하에 모두 쓸 수 있으나 수명과 응답 속도에 한계가 있고, 트랜지스터 출력은 DC 고속 스위칭에 적합하다.",
+   "스캔 타임은 입력 읽기 → 프로그램 실행 → 출력 갱신 1사이클에 걸리는 시간으로, 응답 지연의 기준이 된다."]],
+  ["특수모듈과 버퍼메모리",[
+   "특수모듈(아날로그 입력/출력, 고속 카운터, 위치결정, 온도, 통신 모듈 등)은 CPU와 버퍼메모리를 통해 설정값과 변환값을 교환한다.",
+   "FROM/TO 명령(제조사별 명칭 상이)으로 버퍼메모리를 읽고 쓰며, 최근 PLC는 디바이스(워드)로 직접 접근하는 방식도 지원한다.",
+   "모듈 인터페이스의 핵심 절차는 파라미터 설정 → 사용 채널 지정 → 변환 시작 → 변환 완료 플래그 확인 → 데이터 읽기이다.",
+   "초기화·에러 플래그를 확인하지 않으면 변환 전 값이나 이상값을 정상값으로 오인할 수 있다."]],
+  ["입출력 할당과 디바이스",[
+   "입력 X, 출력 Y, 내부 릴레이 M, 타이머 T, 카운터 C, 데이터 레지스터 D가 대표적인 디바이스이다(제조사 표기 상이).",
+   "X/Y는 8진수 또는 16진수 주소 체계를 쓰는 기종이 있어, 주소 표기 규칙을 먼저 확인해야 한다.",
+   "래치(정전 유지) 영역으로 지정한 디바이스는 전원이 꺼져도 값을 유지하므로 생산 수량·설정값 저장에 쓴다.",
+   "특수 릴레이(예: 1초 클록, 상시 ON)는 시스템이 제공하는 상태·클록 신호로 점멸·타이밍 제어에 활용한다."]]],
+ fig:["plcscan","그림 1-2  PLC 스캔 사이클과 특수모듈 버퍼메모리 교환"],
+ formula:"응답 시간 ≈ 입력 필터 지연 + 스캔 타임(최대 2스캔) + 출력 응답 시간",
+ key:["특수모듈 데이터 교환의 통로는 버퍼메모리","스캔 순서: 입력 읽기 → 연산 → 출력 갱신"],
+ trap:["프로그램 중간에서 입력이 바뀌어도 그 스캔에서는 반영되지 않는다 — 입력은 스캔 시작 시 일괄 읽는다.",
+       "출력 코일이 프로그램에 중복되면 마지막 연산 결과가 최종 출력이 된다(이중 코일 금지)."]},
+{s:0,t:"아날로그 프로그램과 스케일링",sub:"PLC제어특수모듈 프로그램 개발",
+ intro:"온도·압력·유량 같은 아날로그 신호는 A/D 변환 모듈이 디지털 값으로 바꿔 PLC에 전달한다. 변환된 원시값을 공학 단위(℃, bar 등)로 바꾸는 스케일링이 아날로그 프로그램의 핵심이다.",
+ secs:[["아날로그 신호와 A/D 변환",[
+   "대표 입력 신호는 전압 0~10V, 전류 4~20mA이며, 4~20mA는 단선 시 0mA로 떨어져 이상을 검출할 수 있어 현장에서 널리 쓴다.",
+   "분해능은 변환 비트 수로 정해진다. 12비트면 4096단계, 16비트면 65536단계로 나눈다.",
+   "샘플링 주기와 평균 처리(이동평균 등)는 노이즈를 줄이지만 응답이 늦어지는 트레이드오프가 있다.",
+   "D/A 변환은 디지털 값을 전압·전류로 바꿔 인버터 속도 지령, 비례밸브 개도 등에 사용한다."]],
+  ["스케일링 계산",[
+   "스케일링은 디지털 원시값 범위를 공학 단위 범위로 선형 변환하는 것이다.",
+   "예: 4~20mA 입력이 디지털 0~4000으로 변환되고 측정 범위가 0~100℃라면, 디지털 2000은 50℃이다.",
+   "오프셋·게인 조정으로 센서 오차와 영점 이동을 보정할 수 있다.",
+   "범위를 벗어난 값(상한·하한 초과)은 이상 플래그로 처리해 오동작을 막는다."]],
+  ["아날로그 프로그램 작성 요령",[
+   "채널 사용 설정, 입력 범위 설정, 평균 횟수 설정 등 파라미터를 먼저 확정한다.",
+   "변환 완료·에러 상태를 확인한 뒤 값을 읽고, 스케일링 후 상하한 비교로 경보·인터록을 구성한다.",
+   "PID 명령과 연계할 때는 샘플링 주기와 제어 주기를 일치시키는 것이 중요하다."]]],
+ fig:["scaling","그림 1-3  아날로그 스케일링 (슬라이더로 디지털 원시값을 바꿔 보세요)"],
+ formula:"공학값 = 하한 + (원시값 − 원시하한) × (공학상한 − 공학하한) / (원시상한 − 원시하한)",
+ key:["4~20mA는 단선 검출이 가능한 라이브 제로 신호","12비트 = 4096단계, 16비트 = 65536단계"],
+ trap:["4mA가 0%라는 점을 잊고 0~20mA로 계산하면 전 구간에 오차가 생긴다.",
+       "평균 처리를 늘리면 노이즈는 줄지만 급격한 변화 검출이 늦어진다."]},
+{s:0,t:"PLC 프로그램 작성과 논리회로",sub:"PLC제어특수모듈 프로그램 개발",
+ intro:"래더 프로그램은 접점과 코일의 논리 조합으로 시퀀스를 표현한다. 자기유지, 인터록, 스텝 제어 같은 기본 회로 패턴을 익히면 대부분의 자동 운전 프로그램을 읽고 쓸 수 있다.",
+ secs:[["기본 논리와 접점",[
+   "AND(직렬)는 모든 조건이 참일 때, OR(병렬)는 하나라도 참일 때 통전한다. NOT은 b접점으로 표현한다.",
+   "a접점은 입력이 ON일 때 닫히고, b접점은 입력이 OFF일 때 닫힌다. STOP·비상정지는 단선 시에도 정지하도록 b접점 배선이 원칙이다.",
+   "자기유지 회로는 기동 접점과 자기 접점을 병렬로 연결해, 버튼을 떼어도 운전이 유지되게 한다.",
+   "인터록은 상대 동작이 켜져 있으면 이쪽을 켤 수 없게 막는 회로로, 정·역전 동시 투입 방지 등에 쓴다."]],
+  ["타이머·카운터·응용 명령",[
+   "온딜레이 타이머는 입력이 유지된 설정 시간 뒤에 접점이 동작하고, 입력이 끊기면 리셋된다.",
+   "카운터는 펄스 수를 세어 설정값 도달 시 접점을 동작시키며, 리셋 입력으로 초기화한다.",
+   "SET/RST 명령은 스텝 플래그의 유지·해제에, MOV는 데이터 전송에, 비교 명령은 값의 대소 판단에 쓴다.",
+   "미분 접점(상승 에지)은 신호가 OFF→ON으로 바뀌는 1스캔만 ON되어, 1회 실행 처리에 적합하다."]],
+  ["스텝 제어와 프로그램 구조",[
+   "공정은 스텝(공급→이송→검사→배출) 단위로 나누고, 각 스텝 플래그가 다음 스텝을 기동하며 자기 자신을 해제하는 구조가 표준이다.",
+   "자동/수동 모드, 원점 복귀, 이상 정지·리셋 조건을 운전 조건에 포함해야 안전하다.",
+   "비상정지는 프로그램만이 아니라 하드웨어 회로로도 전원을 차단하는 것이 원칙이다."]]],
+ fig:["ladder","그림 1-4  자기유지 회로와 b접점 정지 조건"],
+ formula:"자기유지: M0 = (X0 + M0) · X1(b) · X3(b)      타이머 설정값 = 시간 / 타이머 단위",
+ key:["STOP·비상정지는 b접점 — 단선되어도 정지","상승 에지 접점은 1스캔만 ON"],
+ trap:["타이머 단위(10ms/100ms)를 확인하지 않으면 설정 시간이 10배 어긋난다.",
+       "SET한 플래그를 RST하는 경로를 빠뜨리면 다음 사이클이 시작되지 않는다."]},
+{s:0,t:"디버깅과 데이터통신·프로토콜",sub:"PLC제어특수모듈 프로그램 개발",
+ intro:"디버깅은 모니터·강제 입출력·트레이스로 프로그램의 이상 지점을 찾는 작업이다. PLC 간, PLC와 HMI·PC 간 데이터통신은 시리얼과 이더넷 프로토콜로 이루어진다.",
+ secs:[["디버깅 기법",[
+   "온라인 모니터로 접점·코일·디바이스 값의 실시간 상태를 확인하는 것이 기본이다.",
+   "강제 ON/OFF는 특정 디바이스를 강제로 바꿔 회로 반응을 시험하는 기능으로, 실장비에서는 안전 확인 후 사용한다.",
+   "스텝 실행·브레이크포인트, 샘플링 트레이스(디바이스 값의 시간 기록)로 간헐적 이상을 잡는다.",
+   "이중 코일, 미사용 디바이스, 주소 중복은 프로그램 검사(크로스 레퍼런스)로 사전에 걸러낸다."]],
+  ["시리얼 통신",[
+   "RS-232C는 1:1, 단거리(최대 약 15m) 통신이고, RS-485는 차동 신호로 장거리·다중 접속(멀티드롭)이 가능하다.",
+   "통신 파라미터는 전송 속도(bps), 데이터 비트, 패리티, 스톱 비트를 양쪽이 일치시켜야 한다.",
+   "Modbus RTU는 마스터가 슬레이브 주소·기능 코드·데이터·CRC를 보내고 응답받는 대표적인 산업용 프로토콜이다.",
+   "CRC·패리티는 전송 오류 검출 수단이며, 오류 검출이 곧 자동 정정을 뜻하지는 않는다."]],
+  ["이더넷 기반 통신",[
+   "산업용 이더넷 프로토콜에는 Modbus TCP, EtherNet/IP, PROFINET, CC-Link IE 등이 있다.",
+   "Modbus TCP는 Modbus 프레임을 TCP/IP(기본 포트 502)에 실어 보낸다.",
+   "실시간성이 필요한 모션·안전 통신은 전용 프로토콜과 스위치 구성이 필요하며, 일반 사무망과 분리하는 것이 원칙이다.",
+   "통신 이상 시 타임아웃·재전송·에러 코드 확인으로 원인을 구분한다."]]],
+ fig:["frame","그림 1-5  Modbus RTU 프레임 구조와 CRC"],
+ formula:"전송 시간 = 전체 비트 수 / 전송 속도(bps)      9600bps, 10비트/문자 → 약 960문자/초",
+ key:["RS-485는 차동 신호·멀티드롭·장거리","Modbus TCP 기본 포트 502"],
+ trap:["패리티·스톱 비트가 다르면 데이터가 깨져도 통신 자체는 되는 것처럼 보일 수 있다.",
+       "강제 출력은 시험 후 반드시 해제하지 않으면 실제 운전에서 오동작한다."]},
+{s:0,t:"HMI와 SCADA 프로그램 개발",sub:"HMI프로그램개발",
+ intro:"HMI(인간-기계 인터페이스)는 운전자가 장비 상태를 보고 조작하는 화면 장치이고, SCADA는 여러 설비를 중앙에서 감시·제어하는 시스템이다. GOT 같은 터치 패널이 대표적 HMI이다.",
+ secs:[["HMI의 기능과 화면 구성",[
+   "기본 기능은 상태 표시(램프·수치), 조작(버튼·수치 입력), 경보 표시, 트렌드 그래프, 레시피 관리이다.",
+   "화면은 운전, 수동 조작, 설정, 경보 이력, 입출력 모니터 등으로 나누고, 권한 레벨로 조작 범위를 제한한다.",
+   "버튼은 모멘터리(누르는 동안 ON)와 토글·세트/리셋 방식을 구분해 PLC 디바이스와 연결한다.",
+   "경보는 발생 시각·내용·복귀 시각을 이력으로 남겨 원인 분석에 쓴다."]],
+  ["HMI와 PLC의 연결",[
+   "HMI는 PLC 디바이스(M, D 등)를 주기적으로 읽고 쓰는 방식으로 연동하며, 통신 드라이버(프로토콜)를 기종에 맞게 선택한다.",
+   "수치 입력은 상하한을 설정해 범위 밖 설정값을 막고, 중요 설정은 확인 절차를 둔다.",
+   "통신 단절 시 화면에 이상을 표시하고, 마지막 값 유지인지 0 표시인지 동작을 정의해야 한다."]],
+  ["SCADA",[
+   "SCADA는 RTU/PLC에서 데이터를 수집해 중앙 감시, 원격 제어, 데이터 기록·분석을 수행한다.",
+   "구성 요소는 현장 장치, 통신 네트워크, SCADA 서버, 운영자 스테이션(HMI 클라이언트), 히스토리안(시계열 DB)이다.",
+   "스마트공장에서는 MES·ERP와 연계해 생산 실적과 설비 상태를 상위로 전달한다."]]],
+ fig:["hmi","그림 1-6  HMI 운전 화면 구성 예"],
+ formula:"화면 갱신 주기 = 디바이스 읽기 주기 + 통신 지연 — 너무 짧으면 통신 부하 증가",
+ key:["HMI 버튼 방식: 모멘터리 / 토글 / 세트·리셋","SCADA = 감시 + 원격 제어 + 데이터 기록"],
+ trap:["HMI에서 쓴 값이 PLC 프로그램에서 덮어써지는 이중 쓰기 충돌을 주의한다.",
+       "경보 이력 없이 경보만 표시하면 간헐 이상 원인을 찾기 어렵다."]},
+{s:0,t:"전기전자장치 조립과 측정",sub:"전기전자장치조립",
+ intro:"제어반 조립과 배선, 멀티미터·오실로스코프 같은 계측기 사용법은 실무의 기본이다. 전류·전압·저항 측정의 원리와 안전 수칙, 검사 방법과 계측기기 유지보수를 다룬다.",
+ secs:[["공구·장비와 부품",[
+   "압착 공구, 스트리퍼, 드라이버, 토크 드라이버 등 용도에 맞는 공구를 쓰고, 단자 압착 상태와 체결 토크를 확인한다.",
+   "릴레이, 접촉기(MC), 차단기(MCCB/ELB), 퓨즈, 단자대, 스위칭 전원(SMPS)이 제어반의 대표 부품이다.",
+   "전선 굵기는 허용 전류와 전압 강하를 고려해 선정하고, 색상·번호 표기로 배선을 식별한다.",
+   "접지는 감전 방지와 노이즈 대책의 기본이며, 접지 저항 기준을 만족해야 한다."]],
+  ["전류·전압·저항 측정",[
+   "전압은 측정 대상과 병렬로, 전류는 직렬로 연결해 측정한다. 전류 측정 모드로 전압을 재면 단락 사고가 난다.",
+   "저항 측정은 반드시 전원을 끄고, 회로에서 분리하거나 병렬 경로 영향을 고려해 측정한다.",
+   "옴의 법칙 V=IR, 전력 P=VI=I²R=V²/R이 모든 측정의 기본 관계이다.",
+   "절연 저항계(메거)는 높은 시험 전압으로 절연 상태를 측정하며, 전자 부품이 연결된 회로에는 주의한다."]],
+  ["검사 방법과 계측기기 유지보수",[
+   "도통 검사, 절연 저항 검사, 내전압 검사, 동작 검사 순서로 조립품을 검증한다.",
+   "계측기기는 정기 교정(calibration)으로 정확도를 유지하고, 교정 이력과 유효기간을 관리한다.",
+   "오실로스코프는 시간에 따른 전압 파형을, 클램프 미터는 전선을 끊지 않고 전류를 측정한다.",
+   "측정 전 레인지 확인, 리드선 절연 상태 점검 등 안전 수칙을 지킨다."]]],
+ fig:["measure","그림 1-7  전압 병렬·전류 직렬 측정 연결"],
+ formula:"V = I·R      P = V·I = I²R = V²/R      직렬 합성저항 R = R1+R2, 병렬 1/R = 1/R1+1/R2",
+ key:["전압 병렬, 전류 직렬, 저항은 무전원 상태","계측기기는 정기 교정으로 정확도 유지"],
+ trap:["멀티미터를 전류 레인지에 두고 전압을 측정하면 내부 퓨즈가 끊기거나 단락된다.",
+       "병렬 저항의 합성은 가장 작은 저항보다도 작아진다."]},
+{s:0,t:"센서 활용기술",sub:"센서활용기술",
+ intro:"센서는 물리량을 전기 신호로 바꾸는 검출 소자다. 종류별 원리와 특성, 신호 변환·전송·처리·출력 과정, 설치와 관리 요령을 익힌다.",
+ secs:[["센서의 종류와 특성",[
+   "유도형 근접센서는 금속을, 정전용량형은 금속·비금속(수지, 액체 등)을 검출한다. 실기 장비의 재질 판정이 이 차이를 이용한다.",
+   "광전센서는 투과형·반사형·거리설정형이 있으며, 검출 거리와 배경 영향, 오염에 주의한다.",
+   "포토마이크로센서(포크형)는 홈 사이를 물체가 지나는지를 검출해 원점·위치 검출에 쓴다.",
+   "압력·온도·유량·로드셀 등 아날로그 센서는 4~20mA/0~10V 신호를 출력한다."]],
+  ["신호 변환·전송·처리·출력",[
+   "센서 신호는 증폭 → 필터 → A/D 변환 → 연산 처리 → 출력의 단계를 거친다.",
+   "디지털 출력 센서는 NPN/PNP 출력 방식을 PLC 입력 방식(싱크/소스)과 맞춰야 한다.",
+   "히스테리시스(응차)는 검출점 부근에서 출력이 떨리는 채터링을 방지한다.",
+   "응답 주파수는 검출 가능한 초당 동작 횟수로, 고속 라인에서는 여유 있게 선정한다."]],
+  ["신호 측정과 센서 관리",[
+   "검출 거리, 설정 거리(정격 검출 거리의 약 70% 이내 사용 권장), 잔류 전압, 누설 전류를 확인한다.",
+   "주변 금속, 상호 간섭(센서 간 거리), 온도 드리프트, 오염이 오검출의 주원인이다.",
+   "정기 점검에서는 검출면 청소, 고정 상태, 케이블 손상, 동작 표시등을 확인한다."]]],
+ fig:["sensor","그림 1-8  유도형·정전용량형 센서의 검출 대상과 신호 흐름"],
+ formula:"설정 거리 ≤ 정격 검출 거리 × 0.7 (안정 검출을 위한 권장값)",
+ key:["유도형=금속, 정전용량형=금속+비금속","NPN/PNP 출력과 PLC 입력 방식 일치 필수"],
+ trap:["정격 검출 거리 끝에서 쓰면 온도·전압 변동으로 오검출이 잦다.",
+       "PNP 센서를 NPN 입력에 연결하면 동작하지 않거나 상시 ON이 될 수 있다."]},
+{s:0,t:"모터 제어",sub:"모터 제어",
+ intro:"모터는 전기 에너지를 회전 운동으로 바꾸는 액추에이터다. DC·AC·서보·스텝 모터의 구조와 특성, 제어기(인버터·서보 드라이브)와의 인터페이스, 유지관리를 다룬다.",
+ secs:[["모터의 종류와 특성",[
+   "유도전동기(AC)는 구조가 단순하고 견고해 펌프·팬·컨베이어에 널리 쓰이며, 인버터로 속도 제어를 한다.",
+   "서보 모터는 엔코더 피드백으로 위치·속도·토크를 정밀 제어해 로봇·이송 장치에 쓴다.",
+   "스텝 모터는 펄스 수에 비례해 회전각이 정해지는 개루프 제어가 가능하나, 과부하 시 탈조(스텝 아웃)한다.",
+   "DC 모터는 전압으로 속도, 전류로 토크가 정해지는 단순한 특성을 가진다."]],
+  ["모터 제어기와 인터페이스",[
+   "인버터(VVVF)는 주파수와 전압을 함께 바꿔 유도전동기 속도를 제어한다. 동기속도 Ns=120f/P (f: 주파수, P: 극수).",
+   "서보 드라이브는 위치 지령 펄스, 아날로그 지령, 통신 지령(EtherCAT 등)으로 상위 제어기와 연결된다.",
+   "제어기 간 인터페이스는 지령 신호, 운전 준비(READY), 이상 알람, 원점·리밋 신호로 구성된다.",
+   "가감속 시간, 전자 기어비, 게인 조정은 진동·위치 오차와 직결되는 핵심 파라미터다."]],
+  ["모터 관리",[
+   "절연 저항, 베어링 소음·진동, 발열, 전류 불평형을 정기 점검한다.",
+   "과부하 보호(열동 계전기, 전자식 보호)의 설정 전류는 모터 정격 전류 기준으로 맞춘다.",
+   "엔코더 케이블 단선·노이즈는 서보 알람의 흔한 원인으로, 차폐와 접지를 확인한다."]]],
+ fig:["motor","그림 1-9  모터 속도-토크 특성과 인버터 제어 (슬라이더로 부하를 바꿔 보세요)"],
+ formula:"동기속도 Ns = 120f / P [rpm]      토크 T = 9550 × P[kW] / N[rpm] [N·m]",
+ key:["인버터는 주파수+전압 동시 제어(VVVF)","스텝 모터는 개루프, 서보는 피드백 제어"],
+ trap:["극수 P가 많을수록 동기속도는 낮아진다.",
+       "스텝 모터는 정지 시에도 유지 토크가 있지만 고속에서 토크가 급감한다."]}
+];
+</script>
+<script>
+"use strict";
+/* ---------- 제2과목 네트워크 일반 ---------- */
+SF_CHAPTERS.push(
+{s:1,t:"네트워크 기초와 OSI 7계층",sub:"응용SW 기초 기술 활용",
+ intro:"네트워크는 컴퓨터와 장비가 데이터를 주고받는 연결 체계다. OSI 7계층 모델은 통신 기능을 층별로 나눈 참조 모델로, 프로토콜과 장비의 역할을 이해하는 지도 역할을 한다.",
+ secs:[["네트워크의 기본 개념",[
+   "LAN은 건물·공장 내부의 근거리 네트워크, WAN은 지역을 잇는 광역 네트워크이다.",
+   "대역폭은 단위 시간에 전송 가능한 데이터 양(bps), 지연(latency)은 데이터가 도착하기까지의 시간이다.",
+   "패킷 교환 방식은 데이터를 패킷으로 나눠 보내며, 회선 교환과 달리 자원을 공유해 효율이 높다.",
+   "MAC 주소는 네트워크 카드의 물리 주소(48비트), IP 주소는 논리 주소이다."]],
+  ["OSI 7계층",[
+   "1 물리: 케이블·신호(허브, 리피터), 2 데이터링크: 프레임·MAC·오류 검출(스위치, 브리지).",
+   "3 네트워크: IP 주소·경로 선택(라우터), 4 전송: TCP/UDP·포트·신뢰성.",
+   "5 세션: 연결 설정·유지, 6 표현: 인코딩·암호화·압축, 7 응용: HTTP·FTP 등 사용자 서비스.",
+   "송신 측은 상위→하위 계층으로 헤더를 붙이는 캡슐화, 수신 측은 반대의 역캡슐화를 수행한다."]],
+  ["프로토콜과 표준",[
+   "프로토콜은 통신 규약으로, 구문(형식)·의미(해석)·타이밍(순서) 요소로 구성된다.",
+   "TCP/IP 모델은 OSI를 실용적으로 4계층(네트워크 인터페이스·인터넷·전송·응용)으로 나눈 것이다.",
+   "IEEE 802.3은 이더넷, 802.11은 무선 LAN 표준이다."]]],
+ fig:["osi","그림 2-1  OSI 7계층과 대표 장비·프로토콜"],
+ formula:"전송 시간 = 데이터 크기[bit] / 대역폭[bps]      1바이트 = 8비트",
+ key:["스위치는 2계층, 라우터는 3계층 장비","캡슐화는 송신 시 상위→하위 계층"],
+ trap:["MB(메가바이트)와 Mbps(메가비트/초)를 혼동하면 전송 시간이 8배 어긋난다.",
+       "MAC 주소는 같은 네트워크 안에서, IP 주소는 네트워크 간 전달에 쓰인다."]},
+{s:1,t:"응용 프로토콜 — HTTP·DNS·FTP 등",sub:"응용SW 기초 기술 활용",
+ intro:"응용 계층 프로토콜은 웹, 메일, 파일 전송 같은 실제 서비스를 제공한다. 각 프로토콜의 용도와 기본 포트 번호는 단골 출제 항목이다.",
+ secs:[["웹과 이름 해석",[
+   "HTTP는 웹 문서 전송 프로토콜(기본 포트 80), HTTPS는 TLS 암호화를 적용한 HTTP(443)이다.",
+   "DNS는 도메인 이름을 IP 주소로 변환하는 시스템(53/UDP·TCP)이다.",
+   "HTTP는 상태를 유지하지 않는 무상태(stateless) 프로토콜이며, 쿠키·세션으로 상태를 보완한다.",
+   "요청 메서드 GET(조회), POST(전송), PUT(수정), DELETE(삭제)와 상태 코드 200(성공), 404(없음), 500(서버 오류)이 기본이다."]],
+  ["파일·메일·관리 프로토콜",[
+   "FTP는 파일 전송(제어 21, 데이터 20), Telnet은 원격 접속(23)이나 평문이라 SSH(22)로 대체되는 추세다.",
+   "SMTP는 메일 발송(25), POP3는 메일 수신·다운로드(110), IMAP은 서버 보관형 수신(143)이다.",
+   "SNMP는 네트워크 장비 감시·관리(161/UDP), DHCP는 IP 자동 할당(67/68/UDP)이다.",
+   "NTP는 시간 동기화(123/UDP)로, 로그·인증의 시간 일관성에 중요하다."]],
+  ["스마트공장에서의 응용 프로토콜",[
+   "설비 데이터 수집에는 OPC UA, MQTT 같은 산업용 프로토콜이 쓰인다.",
+   "MQTT는 발행/구독(pub/sub) 방식의 경량 프로토콜로 IoT 센서 데이터 전송에 적합하다.",
+   "REST API는 HTTP 메서드와 JSON으로 시스템 간 데이터를 주고받는 방식이다."]]],
+ fig:["appproto","그림 2-2  대표 응용 프로토콜과 기본 포트"],
+ formula:"포트 번호: HTTP 80 · HTTPS 443 · DNS 53 · FTP 21 · SSH 22 · Telnet 23 · SMTP 25 · POP3 110 · SNMP 161 · Modbus TCP 502",
+ key:["DNS는 이름→IP 변환, DHCP는 IP 자동 할당","MQTT는 발행/구독 방식 경량 프로토콜"],
+ trap:["POP3와 SMTP의 방향을 혼동하기 쉽다 — SMTP 발송, POP3/IMAP 수신.",
+       "Telnet은 암호화가 없어 보안상 SSH 사용이 권장된다."]},
+{s:1,t:"TCP/UDP와 IP 주소체계",sub:"응용SW 기초 기술 활용",
+ intro:"전송 계층의 TCP와 UDP, 네트워크 계층의 IP 주소와 서브넷 계산은 네트워크 과목의 핵심 계산 문제 영역이다.",
+ secs:[["TCP와 UDP",[
+   "TCP는 연결 지향으로 3-way handshake(SYN→SYN+ACK→ACK)로 연결을 맺고, 순서 보장·재전송·흐름 제어로 신뢰성을 제공한다.",
+   "UDP는 비연결·무순서 보장으로 오버헤드가 적어 실시간 영상, DNS 조회, SNMP 등에 쓴다.",
+   "포트 번호는 한 호스트 안에서 응용을 구분하며, 0~1023은 잘 알려진 포트이다.",
+   "TCP 흐름 제어는 수신 윈도우, 혼잡 제어는 네트워크 상황에 따라 전송량을 조절한다."]],
+  ["IPv4 주소와 서브넷",[
+   "IPv4 주소는 32비트이며, 네트워크부와 호스트부로 나뉜다. 서브넷 마스크가 경계를 표시한다.",
+   "CIDR 표기 /24는 마스크 255.255.255.0, 호스트 수는 2^(32-24)-2=254개이다(네트워크·브로드캐스트 주소 제외).",
+   "사설 IP 대역은 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16이며, NAT로 공인 IP와 변환한다.",
+   "기본 게이트웨이는 다른 네트워크로 나가는 출구인 라우터의 주소이다."]],
+  ["IPv6와 주소 설정",[
+   "IPv6 주소는 128비트로 주소 부족을 해결하고, 자동 설정(SLAAC)과 보안 기능을 내장한다.",
+   "정적 IP는 설비·서버처럼 주소가 고정돼야 하는 장치에, 동적 IP(DHCP)는 일반 단말에 쓴다.",
+   "ARP는 IP 주소로 MAC 주소를 알아내는 프로토콜이다."]]],
+ fig:["subnet","그림 2-3  서브넷 프리픽스와 호스트 수 (슬라이더로 프리픽스를 바꿔 보세요)"],
+ formula:"사용 가능 호스트 수 = 2^(32 − 프리픽스) − 2      /24 → 254개, /25 → 126개, /30 → 2개",
+ key:["TCP=신뢰성·연결 지향, UDP=속도·비연결","호스트 수 계산에서 네트워크·브로드캐스트 주소 2개 제외"],
+ trap:["/25의 마스크는 255.255.255.128이다. 프리픽스와 마스크 변환을 정확히 할 것.",
+       "브로드캐스트 주소는 호스트에 할당할 수 없다."]},
+{s:1,t:"근거리 무선통신과 미들웨어",sub:"응용SW 기초 기술 활용",
+ intro:"공장 내 무선 센서와 이동 장비에는 Wi-Fi, 블루투스, 지그비 같은 근거리 무선통신이 쓰인다. 미들웨어는 응용과 운영체제·네트워크 사이에서 공통 기능을 제공하는 소프트웨어 계층이다.",
+ secs:[["근거리 무선통신 기술",[
+   "Wi-Fi(IEEE 802.11)는 고속 무선 LAN으로, 2.4GHz는 도달 거리가 길고 5GHz는 속도가 빠르나 장애물에 약하다.",
+   "블루투스(BLE)는 저전력 근거리 통신으로 센서·웨어러블에, 지그비(Zigbee)는 저전력 메시 네트워크로 센서망에 적합하다.",
+   "RFID는 태그와 리더 간 무선 식별 기술로 물류·재고 관리에, NFC는 10cm 이내 근접 통신에 쓴다.",
+   "무선 구간은 전파 간섭과 보안(WPA2/WPA3 암호화)에 유의해야 한다."]],
+  ["미들웨어의 개념과 종류",[
+   "미들웨어는 분산 시스템에서 응용 프로그램 사이의 데이터 교환·연결을 중개하는 소프트웨어이다.",
+   "종류로는 메시지 지향 미들웨어(MOM, 메시지 큐), RPC, 객체 요청 브로커, 데이터베이스 미들웨어, 트랜잭션 처리 모니터가 있다.",
+   "스마트공장에서는 설비 프로토콜 변환, 데이터 수집·버퍼링, MES 연동을 미들웨어가 담당하는 경우가 많다.",
+   "메시지 큐는 생산자와 소비자를 분리해, 수신 측 장애 시에도 데이터를 보관·재전송할 수 있다."]],
+  ["선택 기준",[
+   "전송 거리, 속도, 전력 소모, 노드 수, 지연 허용도를 기준으로 무선 기술을 고른다.",
+   "실시간 제어가 필요한 구간은 유선·전용망을 우선하고, 무선은 감시·수집 위주로 구성한다."]]],
+ fig:["wireless","그림 2-4  근거리 무선통신 기술의 거리·속도·전력 비교"],
+ formula:"기술 선택 기준: 거리 · 속도 · 전력 · 노드 수 · 지연 허용도",
+ key:["지그비=저전력 메시 센서망, BLE=저전력 근거리","메시지 큐 미들웨어는 장애 시 데이터 보관·재전송"],
+ trap:["5GHz Wi-Fi가 항상 좋은 것은 아니다 — 도달 거리와 벽 투과는 2.4GHz가 유리하다.",
+       "RFID는 식별 기술이지 대용량 데이터 전송 기술이 아니다."]},
+{s:1,t:"네트워크 보안 운영",sub:"네트워크 보안 운영",
+ intro:"스마트공장의 설비망이 외부와 연결되면서 보안이 필수가 됐다. 접근제어, 방화벽, 공격 유형, 망분리와 보안 솔루션의 기본 개념을 다룬다.",
+ secs:[["보안의 기본 개념",[
+   "정보보안의 3요소는 기밀성, 무결성, 가용성(CIA)이다.",
+   "인증(신원 확인), 인가(권한 부여), 계정 관리(기록)를 묶어 AAA라 한다.",
+   "암호화는 대칭키(빠름, 키 배송 문제)와 공개키(키 쌍 사용)로 나뉘며, 해시는 무결성 검증에 쓴다.",
+   "최소 권한 원칙과 다층 방어(심층 방어)가 보안 설계의 기본이다."]],
+  ["접근제어와 방화벽",[
+   "방화벽은 정책에 따라 트래픽을 허용·차단하며, 패킷 필터링, 상태 기반 검사, 응용 계층 검사(차세대 방화벽) 방식이 있다.",
+   "접근제어 목록(ACL)은 출발지·목적지 IP, 포트, 프로토콜 조건으로 트래픽을 제어한다.",
+   "DMZ는 외부 공개 서버를 두는 완충 구간으로, 내부망을 직접 노출하지 않는다.",
+   "VPN은 공중망 위에 암호화된 터널을 만들어 원격 접속·지사 연결에 쓴다."]],
+  ["공격 유형과 망분리",[
+   "DoS/DDoS는 대량 트래픽으로 서비스를 마비시키고, 스푸핑은 주소·신원을 위조한다.",
+   "랜섬웨어는 데이터를 암호화해 금전을 요구하며, 백업과 패치가 핵심 대책이다.",
+   "망분리는 업무망과 설비망(OT망)을 물리적·논리적으로 나눠 침해 확산을 막는 조치이다.",
+   "IDS는 침입 탐지, IPS는 탐지 후 차단까지 수행한다."]]],
+ fig:["security","그림 2-5  방화벽·DMZ·망분리로 구성한 공장 네트워크 보안"],
+ formula:"보안 3요소 CIA = 기밀성(Confidentiality) · 무결성(Integrity) · 가용성(Availability)",
+ key:["DMZ는 외부 공개 서버용 완충 구간","설비망(OT)과 업무망(IT) 분리 원칙"],
+ trap:["방화벽이 모든 공격을 막는 것은 아니다 — 허용된 포트를 통한 공격은 별도 대책이 필요하다.",
+       "IDS는 탐지만, IPS는 차단까지 한다."]},
+{s:1,t:"NW 운영관리와 네트워크 장비",sub:"NW 운영관리",
+ intro:"토폴로지, 허브·스위치·라우터 등 장비의 역할과 네트워크 운영·관리, 최신 기술 동향을 다룬다.",
+ secs:[["토폴로지",[
+   "버스형은 하나의 케이블을 공유, 스타형은 중앙 장비에 집중 연결되어 현재 LAN의 표준이다.",
+   "링형은 순환 구조로 이중 링 구성 시 장애에 강하고, 메시형은 다중 경로로 신뢰성이 높으나 비용이 크다.",
+   "스타형은 중앙 스위치 장애 시 전체가 영향을 받으므로 장비 이중화를 고려한다."]],
+  ["네트워크 장비",[
+   "허브는 신호를 모든 포트로 복제(충돌 도메인 공유), 스위치는 MAC 주소 테이블로 목적지 포트에만 전달한다.",
+   "라우터는 IP 주소를 보고 네트워크 간 경로를 선택하며, 브로드캐스트 도메인을 분리한다.",
+   "L3 스위치는 스위칭과 라우팅을 함께 수행하고, VLAN으로 하나의 스위치를 논리적으로 나눌 수 있다.",
+   "게이트웨이는 서로 다른 프로토콜·네트워크를 연결하는 관문 장치이다."]],
+  ["운영관리와 기술 동향",[
+   "SNMP 기반 모니터링, 로그 수집, 구성 백업, 장애 알람이 운영관리의 기본이다.",
+   "SDN은 제어 평면과 데이터 평면을 분리해 소프트웨어로 네트워크를 제어한다.",
+   "TSN(시간 민감 네트워킹)은 이더넷에서 확정적 지연을 보장해 산업 제어에 적용이 늘고 있다.",
+   "이중화(링 프로토콜, 링크 집합 LACP)로 단일 장애점을 제거한다."]]],
+ fig:["topology","그림 2-6  스타·링·메시 토폴로지 비교"],
+ formula:"충돌 도메인: 허브=전체 공유, 스위치=포트별 분리 / 브로드캐스트 도메인: 라우터·VLAN으로 분리",
+ key:["스위치는 MAC 테이블, 라우터는 IP 라우팅","VLAN은 논리적 네트워크 분리"],
+ trap:["스위치는 충돌 도메인을 나누지만 브로드캐스트 도메인은 나누지 못한다(VLAN 제외).",
+       "허브와 스위치를 혼동하지 말 것 — 허브는 무조건 복제 전송한다."]}
+);
+</script>
+<script>
+"use strict";
+/* ---------- 제3과목 스마트공장 시스템 ---------- */
+SF_CHAPTERS.push(
+{s:2,t:"스마트센서 활용 설계",sub:"스마트센서활용설계",
+ intro:"스마트센서는 검출 소자에 신호 처리·통신 기능을 내장해 측정값을 디지털 데이터로 제공하는 센서다. 비전, RFID, 환경 센서 등 종류와 설정·통신 방법을 다룬다.",
+ secs:[["스마트센서의 개요와 원리",[
+   "스마트센서는 센싱 소자, 신호 조절(증폭·필터), A/D 변환, 마이크로프로세서, 통신 인터페이스를 일체화한 센서다.",
+   "자가 진단, 자동 교정, 파라미터 원격 설정이 가능하고, 측정값 외에 상태 정보도 함께 보낸다.",
+   "IO-Link는 센서·액추에이터와 마스터를 점대점으로 연결하는 표준 인터페이스로, 파라미터 설정과 진단 데이터를 양방향으로 주고받는다."]],
+  ["종류 — 비전·RFID·환경",[
+   "비전 센서(스마트 카메라)는 이미지 처리로 유무·위치·문자·치수를 검사하고 결과 코드만 상위로 보낸다.",
+   "RFID는 태그의 고유 ID와 데이터를 무선으로 읽어 제품 이력·물류 추적에 쓴다. 주파수 대역(UHF 등)에 따라 인식 거리가 다르다.",
+   "환경 센서는 온도·습도·미세먼지·가스 등을 측정해 작업 환경과 설비 상태를 감시한다.",
+   "레이저 변위, 초음파, 로드셀 등 거리·힘 측정 스마트센서도 널리 쓰인다."]],
+  ["설정과 통신",[
+   "검출 임계값, 출력 방식, 통신 속도·주소 등 파라미터를 전용 툴이나 IO-Link로 설정한다.",
+   "상위 연동은 디지털 출력, IO-Link, 이더넷 프로토콜(EtherNet/IP, PROFINET 등)로 구성한다.",
+   "설치 시 검출 거리, 주변 반사·간섭, 전원 노이즈를 확인하고, 설정값을 백업해 교체 시 복원한다."]]],
+ fig:["smartsensor","그림 3-1  스마트센서의 내부 구성과 IO-Link 연동"],
+ formula:"스마트센서 = 센싱 + 신호처리 + A/D + 프로세서 + 통신 인터페이스",
+ key:["IO-Link는 점대점 양방향 설정·진단 인터페이스","비전 센서는 결과 코드만 상위로 전송"],
+ trap:["IO-Link는 네트워크가 아니라 센서-마스터 간 점대점 인터페이스다.",
+       "RFID 인식 거리는 주파수 대역과 태그·주변 금속 환경에 크게 좌우된다."]},
+{s:2,t:"로봇 협업 설계",sub:"로봇협업설계",
+ intro:"산업용 로봇과 협동로봇의 구성, 형태·위치·크기 선정, 인터페이스와 툴, 동작영역과 티칭, 산업안전·로봇안전 법규를 다룬다.",
+ secs:[["로봇의 구성과 형태",[
+   "로봇 시스템은 매니퓰레이터(본체), 컨트롤러, 티칭 펜던트, 엔드이펙터(툴)로 구성된다.",
+   "수직 다관절 로봇은 6축이 표준으로 자유로운 자세 제어가 가능하고, 스카라 로봇은 수평 이동과 조립에, 델타 로봇은 고속 픽앤플레이스에 적합하다.",
+   "협동로봇은 힘·속도 제한과 충돌 감지로 사람과 같은 공간에서 작업하도록 설계된다.",
+   "가반하중(payload)은 툴 무게를 포함해 선정하고, 도달 거리(reach)와 반복 정밀도를 함께 검토한다."]],
+  ["인터페이스·툴·동작영역",[
+   "PLC와 로봇은 디지털 입출력(기동, 완료, 이상, 프로그램 번호) 또는 필드버스·이더넷으로 연동한다.",
+   "툴은 그리퍼(공압·전동), 흡착 패드, 용접 토치 등으로, 툴 무게·무게중심 설정을 컨트롤러에 등록해야 한다.",
+   "동작영역은 로봇이 도달 가능한 범위이며, 특이점(싱귤래리티) 부근에서는 관절 속도가 급증하므로 경로를 피한다.",
+   "안전 영역(소프트 리밋)과 작업 영역 제한으로 주변 설비·작업자와의 충돌을 방지한다."]],
+  ["티칭과 안전 법규",[
+   "티칭은 펜던트로 목표 위치를 가르치는 작업으로, 티칭 모드에서는 저속(예: 250mm/s 이하)과 데드맨 스위치가 적용된다.",
+   "산업안전보건법과 로봇 안전 기준(ISO 10218, 협동로봇 ISO/TS 15066)에 따라 위험성 평가와 방호 조치를 한다.",
+   "비상정지, 안전문 인터록, 라이트 커튼, 영역 스캐너가 대표적인 방호 장치이다.",
+   "협동 운전 방식에는 안전 정격 감시 정지, 핸드 가이딩, 속도·거리 감시, 출력·힘 제한이 있다."]]],
+ fig:["robot","그림 3-2  다관절 로봇의 동작영역과 안전 영역"],
+ formula:"가반하중 ≥ 공작물 무게 + 툴 무게 (여유율 포함)      티칭 속도 ≤ 250mm/s (일반 기준)",
+ key:["협동로봇 핵심: 힘·속도 제한 + 충돌 감지","툴 무게·무게중심 등록 필수"],
+ trap:["가반하중에 툴 무게를 빼먹으면 과부하 알람과 정밀도 저하가 발생한다.",
+       "협동로봇이라도 위험성 평가 없이 사람과 무제한 협업할 수 있는 것은 아니다."]},
+{s:2,t:"데이터 수집 장치 설치",sub:"데이터 수집 장치 설치",
+ intro:"설비 데이터를 수집하는 장치(데이터 로거, 게이트웨이, DAQ)의 개요와 특성, 설정·확인, 통신환경 설정과 PC 기반 제어를 다룬다.",
+ secs:[["수집 장치의 개요와 특성",[
+   "데이터 수집 장치는 센서·PLC 신호를 받아 기록·전송하는 장치로, 채널 수, 샘플링 속도, 분해능, 입력 범위가 주요 사양이다.",
+   "게이트웨이는 서로 다른 프로토콜(예: Modbus RTU ↔ MQTT/OPC UA)을 변환해 상위 시스템과 연결한다.",
+   "엣지 장치는 현장에서 전처리·판정을 수행해 상위 전송량을 줄이고 응답을 빠르게 한다.",
+   "시간 동기화(NTP)로 여러 장비 데이터의 시각을 일치시켜야 이력 분석이 가능하다."]],
+  ["설정·확인과 통신환경 설정",[
+   "IP 주소, 서브넷, 게이트웨이, 통신 포트·프로토콜 파라미터를 설정하고 연결 시험으로 확인한다.",
+   "수집 항목(태그), 수집 주기, 저장 형식(CSV, DB)을 정의하고, 단절 시 버퍼링·재전송 동작을 설정한다.",
+   "신호 배선은 차폐 케이블과 접지, 아날로그 신호의 노이즈 대책을 확인한다.",
+   "설정 완료 후 실제 값과 수집 값을 대조하는 검증 절차를 거친다."]],
+  ["PC 기반 제어",[
+   "PC 기반 제어는 산업용 PC에 실시간 OS·소프트 PLC를 올려 제어와 데이터 처리를 함께 수행하는 방식이다.",
+   "장점은 연산 성능과 IT 연동, 단점은 실시간성 보장과 안정성 확보가 과제라는 점이다.",
+   "비전 검사 PC처럼 고속 연산이 필요한 곳에서 PLC와 역할 분담(검사 PC, 제어 PLC)이 일반적이다."]]],
+ fig:["datacollect","그림 3-3  설비 데이터 수집 구조 — 센서·PLC·게이트웨이·상위 시스템"],
+ formula:"필요 저장 용량 ≈ 채널 수 × 샘플링 속도 × 데이터 크기 × 보관 기간",
+ key:["게이트웨이는 프로토콜 변환 담당","NTP 시간 동기화는 이력 분석의 전제"],
+ trap:["수집 주기를 무조건 짧게 하면 저장·통신 부하만 늘어난다 — 목적에 맞게 정한다.",
+       "단절 시 버퍼링이 없으면 네트워크 장애 구간 데이터가 통째로 사라진다."]},
+{s:2,t:"공기압 제어",sub:"공기압제어",
+ intro:"압축공기를 이용한 공기압 제어는 실린더·밸브로 직선 운동과 파지를 구현하는 자동화의 기본 동력이다. 기초 이론, 압축기, 밸브, 액추에이터, 회로기호와 회로, 기기 관리를 다룬다.",
+ secs:[["공기압 기초",[
+   "압력의 단위는 Pa, bar, MPa를 쓰며 1bar = 100kPa = 0.1MPa이다. 게이지 압력은 대기압을 0으로 본 값이다.",
+   "보일의 법칙: 온도가 일정하면 압력과 부피는 반비례한다(P1V1=P2V2).",
+   "공기압의 장점은 청정·안전·과부하에 강함, 단점은 압축성으로 인한 정밀 위치 제어의 어려움이다.",
+   "FRL 유닛(필터·레귤레이터·루브리케이터)은 공급 공기의 정화·압력 조정·윤활을 담당한다."]],
+  ["압축기·밸브·액추에이터",[
+   "압축기는 왕복식·스크루식이 대표적이며, 에어 탱크와 드라이어로 압력과 수분을 관리한다.",
+   "방향제어밸브는 포트 수/위치 수로 표기한다(예: 5/2 밸브 = 5포트 2위치). 솔레노이드 밸브는 PLC 출력으로 제어한다.",
+   "복동 실린더는 양방향 공기압 구동, 단동 실린더는 스프링 복귀 방식이다.",
+   "속도제어밸브(미터 아웃 방식이 일반적)로 실린더 속도를 조절하고, 쿠션으로 충격을 줄인다."]],
+  ["회로기호·회로·기기관리",[
+   "회로기호는 밸브의 위치 수, 포트, 조작 방식(솔레노이드, 수동, 파일럿), 스프링 복귀를 그림으로 나타낸다.",
+   "기본 회로는 직접 제어, 간접 제어(파일럿), 자기유지, 인터록, 시간 지연 회로 등이다.",
+   "수분·이물질 제거, 누설 점검, 압력 설정 확인이 공기압 기기 관리의 핵심이며, 누설은 에너지 손실의 주범이다.",
+   "실린더 추력은 압력 × 피스톤 면적으로 계산하고, 로드측은 로드 단면적을 뺀다."]]],
+ fig:["pneumatic","그림 3-4  공기압 회로기호와 복동 실린더 제어 회로 (슬라이더로 압력을 바꿔 추력을 확인하세요)"],
+ formula:"실린더 추력 F = P × A      A = πD²/4 (D: 실린더 내경)      1bar = 0.1MPa",
+ key:["5/2 밸브 = 5포트 2위치","미터 아웃이 실린더 속도 제어의 기본"],
+ trap:["로드측 추력은 로드 단면적만큼 작다 — 양쪽 추력이 같다고 계산하면 안 된다.",
+       "게이지 압력과 절대 압력을 혼동하면 보일 법칙 계산이 틀린다."]},
+{s:2,t:"제조 정보 시스템 설치",sub:"제조 정보 시스템 설치",
+ intro:"MES를 중심으로 한 제조 정보 시스템의 구조와 기능, BOM/BOP, 데이터베이스 구조, DB 연동과 Open API를 다룬다.",
+ secs:[["제조 정보 시스템의 구조와 기능",[
+   "기업 시스템은 ERP(전사 자원 관리) — MES(제조 실행) — 설비 제어(PLC/SCADA)의 계층 구조가 일반적이다(ISA-95).",
+   "MES의 기능은 작업 지시, 공정 추적, 품질 관리, 설비 관리, 실적 집계, 자재 추적이다.",
+   "POP(생산 시점 관리)는 현장 단말로 실적을 입력·수집하는 시스템이다.",
+   "설비 데이터는 OPC UA, 미들웨어, API를 통해 MES로 올라간다."]],
+  ["BOM과 BOP",[
+   "BOM(Bill of Materials)은 제품 구성 부품 목록으로, 설계 BOM과 제조 BOM으로 구분된다.",
+   "BOP(Bill of Process)는 공정 순서·작업 방법·설비·표준 시간을 정의한 공정 정보이다.",
+   "BOM·BOP는 작업 지시와 자재 소요량 계산(MRP)의 기준 정보이다."]],
+  ["데이터베이스와 연동",[
+   "관계형 DB는 테이블·행·열 구조이며, 기본키(PK)로 행을 식별하고 외래키(FK)로 테이블을 연결한다.",
+   "SQL의 SELECT(조회), INSERT(추가), UPDATE(수정), DELETE(삭제)가 기본 연산이다.",
+   "DB 연동은 ODBC/JDBC 드라이버, 미들웨어, REST Open API 등으로 수행하며, 인증(API 키, 토큰)과 권한 관리가 필요하다.",
+   "정규화는 데이터 중복을 줄여 무결성을 높이는 설계 기법이다."]]],
+ fig:["mes","그림 3-5  ERP–MES–설비 계층 구조와 BOM/BOP"],
+ formula:"ISA-95 계층: ERP(레벨4) — MES(레벨3) — SCADA/HMI(레벨2) — PLC(레벨1) — 센서/액추에이터(레벨0)",
+ key:["BOM=부품 목록, BOP=공정 정보","MES는 ERP와 설비 사이의 실행 계층"],
+ trap:["BOM과 BOP를 혼동하기 쉽다 — BOM은 '무엇으로', BOP는 '어떻게 만드는가'이다.",
+       "Open API 연동 시 인증 정보를 코드에 평문으로 넣으면 보안 사고로 이어진다."]}
+);
+</script>
+<script>
+"use strict";
+/* ---------- 이론서 삽화 (인라인 SVG 도해) ---------- */
+function sfSvg(inner){return '<svg viewBox="0 0 340 200" role="img" aria-hidden="true" font-family="inherit">'+inner+'</svg>';}
+function sfBox(x,y,w,h,fill,stroke){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="7" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.6"/>';}
+function sfTxt(x,y,t,size,color,anchor,weight){return '<text x="'+x+'" y="'+y+'" font-size="'+(size||12)+'" fill="'+(color||"#333")+'" text-anchor="'+(anchor||"middle")+'" font-weight="'+(weight||700)+'">'+t+'</text>';}
+function sfArrow(x1,y1,x2,y2,color){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||"#0f766e")+'" stroke-width="2" marker-end="url(#sfAh)"/>';}
+var SF_DEFS='<defs><marker id="sfAh" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#0f766e"/></marker></defs>';
+var SF_FIGS={
+ step:function(v){
+   var T=v||1, pts="",x,y;
+   for(var i=0;i<=60;i++){var t=i/60*6; x=45+t/6*270; y=165-(1-Math.exp(-t/T))*130; pts+=x.toFixed(1)+","+y.toFixed(1)+" ";}
+   var tx=45+T/6*270, ty=165-(1-Math.exp(-1))*130;
+   return sfSvg(SF_DEFS+'<line x1="45" y1="20" x2="45" y2="165" stroke="#999"/><line x1="45" y1="165" x2="325" y2="165" stroke="#999"/>'+
+   '<line x1="45" y1="35" x2="325" y2="35" stroke="#e0653a" stroke-dasharray="5 4"/>'+sfTxt(320,28,"최종값 K",11,"#c23b22","end")+
+   '<polyline points="'+pts+'" fill="none" stroke="#0f766e" stroke-width="3"/>'+
+   '<line x1="'+tx+'" y1="165" x2="'+tx+'" y2="'+ty+'" stroke="#2563eb" stroke-dasharray="4 3"/><circle cx="'+tx+'" cy="'+ty+'" r="4.5" fill="#2563eb"/>'+
+   sfTxt(tx,182,"T="+T.toFixed(1)+"s",11,"#2563eb")+sfTxt(tx+6,ty-8,"63.2%",11,"#2563eb","start")+
+   sfTxt(30,40,"출력",11,"#666")+sfTxt(318,182,"시간 t",11,"#666","end"));
+ },
+ plcscan:function(){return sfSvg(SF_DEFS+
+   sfBox(15,70,80,56,"#e3f5e6","#2e9e5b")+sfTxt(55,94,"입력 읽기",13)+sfTxt(55,112,"X · 센서",11,"#666")+
+   sfArrow(97,98,122,98)+sfBox(124,70,92,56,"#eef4fb","#2563eb")+sfTxt(170,94,"프로그램 연산",13)+sfTxt(170,112,"래더 실행",11,"#666")+
+   sfArrow(218,98,243,98)+sfBox(245,70,80,56,"#fdf1ec","#e0653a")+sfTxt(285,94,"출력 갱신",13)+sfTxt(285,112,"Y · 솔레노이드",11,"#666")+
+   '<path d="M285,132 L285,160 L55,160 L55,130" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#sfAh)"/>'+
+   sfTxt(170,178,"스캔 반복 (스캔 타임)",12,"#0f766e")+
+   sfBox(124,8,92,40,"#fff7e6","#d9a51f")+sfTxt(170,25,"특수모듈",12)+sfTxt(170,41,"버퍼메모리",11,"#666")+
+   '<line x1="155" y1="50" x2="155" y2="68" stroke="#d9a51f" stroke-width="2" marker-end="url(#sfAh)"/><line x1="185" y1="68" x2="185" y2="50" stroke="#d9a51f" stroke-width="2" marker-end="url(#sfAh)"/>');},
+ scaling:function(v){
+   var raw=(v==null?2000:v), eng=raw/4000*100, x=55+raw/4000*255, y=165-eng/100*130;
+   return sfSvg(SF_DEFS+'<line x1="55" y1="20" x2="55" y2="165" stroke="#999"/><line x1="55" y1="165" x2="325" y2="165" stroke="#999"/>'+
+   '<line x1="55" y1="165" x2="310" y2="35" stroke="#0f766e" stroke-width="3"/>'+
+   '<line x1="'+x+'" y1="165" x2="'+x+'" y2="'+y+'" stroke="#2563eb" stroke-dasharray="4 3"/><line x1="55" y1="'+y+'" x2="'+x+'" y2="'+y+'" stroke="#2563eb" stroke-dasharray="4 3"/>'+
+   '<circle cx="'+x+'" cy="'+y+'" r="5" fill="#2563eb"/>'+
+   sfTxt(50,182,"0",11,"#666","end")+sfTxt(310,182,"4000",11,"#666")+sfTxt(48,40,"100℃",11,"#666","end")+sfTxt(48,168,"0℃",11,"#666","end")+
+   sfTxt(190,196,"디지털 원시값 → 공학값 "+eng.toFixed(1)+"℃",12,"#14532d")+
+   sfTxt(120,60,"4mA = 0",11,"#c23b22")+sfTxt(272,60,"20mA = 4000",11,"#c23b22"));
+ },
+ ladder:function(){return sfSvg(
+   '<line x1="30" y1="25" x2="30" y2="175" stroke="#333" stroke-width="3"/><line x1="315" y1="25" x2="315" y2="175" stroke="#333" stroke-width="3"/>'+
+   sfTxt(30,16,"모선",11,"#666")+sfTxt(315,16,"모선",11,"#666")+
+   '<line x1="30" y1="70" x2="80" y2="70" stroke="#333" stroke-width="2"/><line x1="80" y1="55" x2="80" y2="85" stroke="#0f766e" stroke-width="3"/><line x1="105" y1="55" x2="105" y2="85" stroke="#0f766e" stroke-width="3"/>'+
+   '<line x1="105" y1="70" x2="150" y2="70" stroke="#333" stroke-width="2"/><line x1="150" y1="55" x2="150" y2="85" stroke="#2563eb" stroke-width="3"/><line x1="150" y1="85" x2="175" y2="55" stroke="#2563eb" stroke-width="2"/><line x1="175" y1="55" x2="175" y2="85" stroke="#2563eb" stroke-width="3"/>'+
+   '<line x1="175" y1="70" x2="215" y2="70" stroke="#333" stroke-width="2"/><line x1="215" y1="55" x2="215" y2="85" stroke="#2563eb" stroke-width="3"/><line x1="215" y1="85" x2="240" y2="55" stroke="#2563eb" stroke-width="2"/><line x1="240" y1="55" x2="240" y2="85" stroke="#2563eb" stroke-width="3"/>'+
+   '<line x1="240" y1="70" x2="268" y2="70" stroke="#333" stroke-width="2"/><circle cx="285" cy="70" r="16" fill="#fff7e6" stroke="#d9a51f" stroke-width="2.5"/>'+sfTxt(285,75,"M0",12)+
+   '<line x1="301" y1="70" x2="315" y2="70" stroke="#333" stroke-width="2"/>'+
+   sfTxt(92,48,"X0 START",11,"#0f766e")+sfTxt(162,48,"X1 STOP(b)",11,"#2563eb")+sfTxt(227,48,"X3 비상(b)",11,"#2563eb")+sfTxt(285,48,"자동 운전",11,"#9a720e")+
+   '<path d="M30,130 L80,130 M80,115 L80,145 M105,115 L105,145 M105,130 L150,130 L150,72" fill="none" stroke="#333" stroke-width="2"/>'+
+   sfTxt(92,162,"M0 자기유지 접점",11,"#333")+
+   sfTxt(235,150,"버튼을 떼어도 M0 유지,",12,"#666")+sfTxt(235,168,"STOP·비상정지로 해제",12,"#666"));},
+ frame:function(){var seg=[["주소","#e3f5e6","#2e9e5b",52],["기능 코드","#eef4fb","#2563eb",76],["데이터","#fff7e6","#d9a51f",110],["CRC","#fdf1ec","#e0653a",52]];var x=18,out=SF_DEFS;
+   seg.forEach(function(sg){out+=sfBox(x,70,sg[3],52,sg[1],sg[2])+sfTxt(x+sg[3]/2,101,sg[0],12);x+=sg[3]+8;});
+   out+=sfTxt(170,45,"Modbus RTU 요청 프레임",14,"#1c2733")+sfTxt(170,152,"응답: 같은 주소·기능 코드 + 데이터 + CRC",12,"#666")+
+        sfTxt(170,172,"CRC 불일치 → 프레임 폐기 (오류 검출)",12,"#c23b22");return sfSvg(out);},
+ hmi:function(){return sfSvg(
+   sfBox(55,15,230,160,"#1c2733","#37424f")+sfBox(65,25,210,24,"#14532d","#1f7a44")+sfTxt(170,41,"자동 운전 중 · M0 ON",12,"#c9f7da")+
+   '<circle cx="95" cy="78" r="11" fill="#3ddc84"/><circle cx="140" cy="78" r="11" fill="#37424f"/><circle cx="185" cy="78" r="11" fill="#37424f"/>'+
+   sfTxt(95,104,"S1",11,"#cfe")+sfTxt(140,104,"S2",11,"#cfe")+sfTxt(185,104,"S3",11,"#cfe")+
+   sfBox(215,62,52,34,"#0f2a3a","#2563eb")+sfTxt(241,76,"생산",10,"#9fd")+sfTxt(241,91,"128개",13,"#fff")+
+   sfBox(65,118,62,40,"#14532d","#1f7a44")+sfTxt(96,143,"운전",14,"#c9f7da")+
+   sfBox(139,118,62,40,"#5a1f1f","#8a3434")+sfTxt(170,143,"정지",14,"#ffd7d7")+
+   sfBox(213,118,62,40,"#4d3d10","#8a6d1f")+sfTxt(244,143,"리셋",14,"#ffeec2"));},
+ measure:function(){return sfSvg(SF_DEFS+
+   sfBox(30,60,70,70,"#fff7e6","#d9a51f")+sfTxt(65,90,"전원",13)+sfTxt(65,108,"24V",11,"#666")+
+   '<line x1="100" y1="75" x2="200" y2="75" stroke="#333" stroke-width="2"/><line x1="100" y1="115" x2="200" y2="115" stroke="#333" stroke-width="2"/>'+
+   sfBox(200,62,60,66,"#eef4fb","#2563eb")+sfTxt(230,92,"부하",13)+sfTxt(230,110,"R",11,"#666")+
+   '<circle cx="150" cy="40" r="17" fill="#e3f5e6" stroke="#2e9e5b" stroke-width="2"/>'+sfTxt(150,45,"V",14,"#14532d")+
+   '<line x1="140" y1="54" x2="130" y2="75" stroke="#2e9e5b" stroke-width="2"/><line x1="160" y1="54" x2="175" y2="115" stroke="#2e9e5b" stroke-width="2"/>'+
+   sfTxt(150,16,"전압계: 병렬 연결",12,"#14532d")+
+   '<circle cx="150" cy="95" r="15" fill="#fdf1ec" stroke="#e0653a" stroke-width="2"/>'+sfTxt(150,100,"A",13,"#c23b22")+
+   sfTxt(150,152,"전류계: 직렬 연결 (전선 끊고 삽입)",12,"#c23b22")+
+   sfTxt(285,92,"← 전류",12,"#666"));},
+ sensor:function(){return sfSvg(SF_DEFS+
+   sfBox(18,30,86,54,"#eef4fb","#2563eb")+sfTxt(61,52,"유도형",13)+sfTxt(61,70,"금속만 검출",11,"#666")+
+   '<rect x="118" y="42" width="34" height="30" fill="#9fb0c0" stroke="#555"/><rect x="118" y="118" width="34" height="30" fill="#e8dcc0" stroke="#a08c5a"/>'+
+   sfTxt(135,36,"금속 워크",11)+sfTxt(135,164,"수지 워크",11)+
+   sfArrow(104,57,116,57)+sfTxt(170,60,"검출 ○",13,"#1c7a3d","start")+
+   sfBox(18,106,86,54,"#e3f5e6","#2e9e5b")+sfTxt(61,128,"정전용량형",13)+sfTxt(61,146,"금속·비금속",11,"#666")+
+   sfArrow(104,133,116,133)+sfTxt(170,136,"검출 ○",13,"#1c7a3d","start")+
+   sfTxt(255,60,"유도형은 수지 ✕",12,"#c23b22")+sfTxt(255,136,"두 센서 조합으로",12,"#333")+sfTxt(255,154,"재질 판정",12,"#333"));},
+ motor:function(v){var load=(v==null?50:v);
+   var x=60+load/100*240, y=45+Math.pow(load/100,1.6)*105;
+   return sfSvg(SF_DEFS+'<line x1="60" y1="20" x2="60" y2="165" stroke="#999"/><line x1="60" y1="165" x2="325" y2="165" stroke="#999"/>'+
+   '<path d="M60,42 C170,48 260,90 312,158" fill="none" stroke="#0f766e" stroke-width="3"/>'+
+   '<line x1="'+x+'" y1="165" x2="'+x+'" y2="'+y+'" stroke="#2563eb" stroke-dasharray="4 3"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="#2563eb"/>'+
+   sfTxt(42,40,"속도",11,"#666")+sfTxt(318,182,"부하 토크",11,"#666","end")+
+   sfTxt(195,196,"부하 "+load+"% → 속도 약 "+Math.round(100-Math.pow(load/100,1.6)*72)+"%",12,"#14532d")+
+   sfTxt(150,34,"인버터 주파수 ↑ 곡선 전체 상승",11,"#c23b22"));},
+ osi:function(){var rows=[["7 응용","HTTP · FTP · DNS","#e3f5e6"],["6 표현","인코딩 · 암호화","#eef7ee"],["5 세션","연결 설정·유지","#eef4fb"],["4 전송","TCP · UDP · 포트","#e8f0fe"],["3 네트워크","IP · 라우터","#fff7e6"],["2 데이터링크","MAC · 스위치","#fdf1ec"],["1 물리","케이블 · 허브","#fde8e2"]];var out="";
+   rows.forEach(function(r,i){var y=12+i*26;out+=sfBox(70,y,200,23,r[2],"#b7a97f")+sfTxt(118,y+16,r[0],12,"#1c2733","middle",900)+sfTxt(205,y+16,r[1],11.5,"#444");});
+   out+=sfTxt(40,60,"송신",12,"#0f766e")+sfTxt(40,80,"캡슐화 ↓",11,"#0f766e")+sfTxt(305,120,"수신",12,"#2563eb")+sfTxt(305,140,"역캡슐화 ↑",11,"#2563eb");
+   return sfSvg(out);},
+ appproto:function(){var rows=[["HTTP","80","웹"],["HTTPS","443","암호화 웹"],["DNS","53","이름→IP"],["FTP","21","파일 전송"],["SSH","22","보안 원격"],["SMTP","25","메일 발송"],["POP3","110","메일 수신"],["SNMP","161","장비 관리"]];var out="";
+   rows.forEach(function(r,i){var x=22+(i%4)*79,y=30+Math.floor(i/4)*78;
+     out+=sfBox(x,y,70,62,i%2?"#eef4fb":"#e3f5e6",i%2?"#2563eb":"#2e9e5b")+sfTxt(x+35,y+24,r[0],13,"#1c2733","middle",900)+
+          sfTxt(x+35,y+42,r[1],12,"#c23b22")+sfTxt(x+35,y+56,r[2],10,"#666");});
+   return sfSvg(out+sfTxt(170,192,"프로토콜과 기본 포트 번호",12,"#666"));},
+ subnet:function(v){var p=(v==null?24:v), hosts=Math.pow(2,32-p)-2;
+   var bits="",i;for(i=0;i<32;i++){var x=26+i*9.2;bits+='<rect x="'+x+'" y="70" width="8" height="26" fill="'+(i<p?"#0f766e":"#f0c4b2")+'" stroke="#fff"/>';}
+   return sfSvg(sfTxt(170,34,"IPv4 주소 32비트 — 네트워크부 / 호스트부",13,"#1c2733")+bits+
+   sfTxt(26+p*4.6,60,"네트워크부 /"+p,11,"#0f766e")+sfTxt(26+p*9.2+(32-p)*4.6,60,"호스트부 "+(32-p)+"비트",11,"#c23b22")+
+   sfTxt(170,132,"사용 가능 호스트 수 = 2^"+(32-p)+" − 2 = "+hosts.toLocaleString()+"개",15,"#14532d","middle",900)+
+   sfTxt(170,158,"네트워크 주소와 브로드캐스트 주소는 할당 불가",11.5,"#666"));},
+ wireless:function(){var rows=[["Wi-Fi","~100m","고속","중간","#2563eb"],["블루투스 BLE","~30m","저속","매우 낮음","#0f766e"],["지그비","메시 확장","저속","매우 낮음","#2e9e5b"],["RFID UHF","~10m","식별","태그 무전원","#d9a51f"],["NFC","~10cm","저속","낮음","#e0653a"]];var out=sfTxt(170,24,"기술 · 거리 · 속도 · 전력",12,"#666");
+   rows.forEach(function(r,i){var y=38+i*32;out+=sfBox(35,y,270,26,"#fff",r[4])+sfTxt(95,y+18,r[0],12,"#1c2733","middle",900)+
+     sfTxt(168,y+18,r[1],11.5,"#444")+sfTxt(222,y+18,r[2],11.5,"#444")+sfTxt(278,y+18,r[3],11,"#444");});
+   return sfSvg(out);},
+ security:function(){return sfSvg(SF_DEFS+
+   sfBox(12,70,66,56,"#fde8e2","#e0653a")+sfTxt(45,94,"인터넷",13)+sfTxt(45,112,"외부",11,"#666")+
+   sfArrow(80,98,98,98,"#c23b22")+sfBox(100,58,58,80,"#fff7e6","#d9a51f")+sfTxt(129,90,"방화벽",12)+sfTxt(129,108,"ACL 검사",10.5,"#666")+
+   sfArrow(160,98,178,98)+sfBox(180,58,66,80,"#eef4fb","#2563eb")+sfTxt(213,86,"DMZ",13)+sfTxt(213,104,"공개 서버",10.5,"#666")+sfTxt(213,120,"웹·메일",10.5,"#666")+
+   sfArrow(248,98,266,98)+sfBox(268,40,62,52,"#e3f5e6","#2e9e5b")+sfTxt(299,62,"업무망",12)+sfTxt(299,79,"IT",10.5,"#666")+
+   sfBox(268,108,62,52,"#eef7ee","#0f766e")+sfTxt(299,130,"설비망",12)+sfTxt(299,147,"OT · PLC",10.5,"#666")+
+   '<line x1="268" y1="100" x2="330" y2="100" stroke="#c23b22" stroke-width="2" stroke-dasharray="5 4"/>'+sfTxt(299,30,"망분리",11,"#c23b22"));},
+ topology:function(){var out="";
+   out+='<circle cx="62" cy="70" r="13" fill="#2563eb"/>'+sfTxt(62,75,"SW",10,"#fff");
+   [[25,30],[99,30],[25,112],[99,112]].forEach(function(p){out+='<line x1="62" y1="70" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#999" stroke-width="2"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="#eef4fb" stroke="#2563eb"/>';});
+   out+=sfTxt(62,148,"스타형",12)+sfTxt(62,164,"중앙 장비 중심",10.5,"#666");
+   var cx=170,cy=70,r=42,pts=[];for(var i=0;i<6;i++){var a=i*Math.PI/3-Math.PI/2;pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);}
+   for(i=0;i<6;i++){var a2=pts[i],b2=pts[(i+1)%6];out+='<line x1="'+a2[0]+'" y1="'+a2[1]+'" x2="'+b2[0]+'" y2="'+b2[1]+'" stroke="#999" stroke-width="2"/>';}
+   pts.forEach(function(p){out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="#e3f5e6" stroke="#2e9e5b"/>';});
+   out+=sfTxt(170,148,"링형",12)+sfTxt(170,164,"이중 링 시 장애 강함",10.5,"#666");
+   var mp=[[248,32],[312,32],[248,110],[312,110],[280,71]];
+   for(i=0;i<mp.length;i++)for(var j=i+1;j<mp.length;j++)out+='<line x1="'+mp[i][0]+'" y1="'+mp[i][1]+'" x2="'+mp[j][0]+'" y2="'+mp[j][1]+'" stroke="#ccc" stroke-width="1.6"/>';
+   mp.forEach(function(p){out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="#fdf1ec" stroke="#e0653a"/>';});
+   out+=sfTxt(280,148,"메시형",12)+sfTxt(280,164,"다중 경로·고신뢰",10.5,"#666");
+   return sfSvg(out);},
+ smartsensor:function(){return sfSvg(SF_DEFS+
+   sfBox(14,62,64,64,"#eef4fb","#2563eb")+sfTxt(46,88,"센싱",12)+sfTxt(46,106,"소자",12)+
+   sfArrow(80,94,96,94)+sfBox(98,62,64,64,"#e3f5e6","#2e9e5b")+sfTxt(130,88,"신호처리",12)+sfTxt(130,106,"A/D·연산",11,"#666")+
+   sfArrow(164,94,180,94)+sfBox(182,62,64,64,"#fff7e6","#d9a51f")+sfTxt(214,88,"통신",12)+sfTxt(214,106,"IO-Link",11,"#666")+
+   sfArrow(246,94,262,94)+sfBox(264,62,62,64,"#fdf1ec","#e0653a")+sfTxt(295,88,"마스터",12)+sfTxt(295,106,"PLC 연동",11,"#666")+
+   sfTxt(170,34,"스마트센서 일체형 구조",14,"#1c2733")+
+   sfTxt(170,158,"측정값 + 자가진단 + 파라미터 설정(양방향)",12,"#0f766e"));},
+ robot:function(){return sfSvg(
+   '<line x1="20" y1="168" x2="330" y2="168" stroke="#999" stroke-width="2"/>'+
+   '<circle cx="150" cy="168" r="118" fill="#eef4fb" stroke="#2563eb" stroke-dasharray="6 4"/>'+
+   '<circle cx="150" cy="168" r="80" fill="#e3f5e6" stroke="#2e9e5b" stroke-dasharray="4 4"/>'+
+   sfTxt(150,62,"동작영역 (도달 거리)",11,"#2563eb")+sfTxt(150,98,"안전 작업 영역",11,"#1c7a3d")+
+   sfBox(132,140,36,28,"#37424f","#1c2733")+sfTxt(150,158,"베이스",10,"#fff")+
+   '<line x1="150" y1="140" x2="196" y2="92" stroke="#e0653a" stroke-width="9" stroke-linecap="round"/>'+
+   '<line x1="196" y1="92" x2="248" y2="118" stroke="#d9a51f" stroke-width="8" stroke-linecap="round"/>'+
+   '<circle cx="150" cy="140" r="8" fill="#1c2733"/><circle cx="196" cy="92" r="7" fill="#1c2733"/><circle cx="248" cy="118" r="6" fill="#1c2733"/>'+
+   '<path d="M248,118 L262,140 M248,118 L238,142" stroke="#333" stroke-width="3"/>'+sfTxt(262,158,"그리퍼",11)+
+   sfBox(272,120,56,48,"#fff7e6","#d9a51f")+sfTxt(300,140,"작업자",11)+sfTxt(300,156,"안전 거리",10,"#666"));},
+ datacollect:function(){return sfSvg(SF_DEFS+
+   sfBox(12,26,78,40,"#eef4fb","#2563eb")+sfTxt(51,50,"센서·계측기",11.5)+
+   sfBox(12,82,78,40,"#e3f5e6","#2e9e5b")+sfTxt(51,106,"PLC",13)+
+   sfBox(12,138,78,40,"#fff7e6","#d9a51f")+sfTxt(51,162,"비전 PC",11.5)+
+   sfArrow(92,46,128,86)+sfArrow(92,102,128,102)+sfArrow(92,158,128,118)+
+   sfBox(130,72,84,60,"#fdf1ec","#e0653a")+sfTxt(172,97,"게이트웨이",12.5)+sfTxt(172,115,"프로토콜 변환",10.5,"#666")+
+   sfArrow(216,102,244,102)+sfBox(246,72,82,60,"#eef7ee","#0f766e")+sfTxt(287,97,"MES · DB",12.5)+sfTxt(287,115,"이력·분석",10.5,"#666")+
+   sfTxt(172,40,"NTP 시간 동기화",11.5,"#c23b22")+sfTxt(172,168,"단절 시 버퍼링·재전송",11.5,"#666"));},
+ pneumatic:function(v){var P=(v==null?0.5:v);
+   var F=P*1e6*Math.PI*Math.pow(0.032,2)/4;
+   return sfSvg(SF_DEFS+
+   sfBox(16,120,58,44,"#eef4fb","#2563eb")+sfTxt(45,140,"FRL",12)+sfTxt(45,156,"공기 공급",10,"#666")+
+   sfArrow(76,142,100,142)+
+   '<rect x="102" y="118" width="86" height="48" fill="#fff" stroke="#333" stroke-width="1.8"/>'+
+   '<line x1="145" y1="118" x2="145" y2="166" stroke="#333" stroke-width="1.6"/>'+
+   '<path d="M110,158 L137,126 M110,126 L137,158" stroke="#2563eb" stroke-width="2"/>'+
+   '<path d="M152,158 L180,126 M180,158 L152,126" stroke="#999" stroke-width="1.4" stroke-dasharray="3 3"/>'+
+   sfTxt(145,108,"5/2 솔레노이드 밸브",11.5)+
+   '<rect x="102" y="96" width="20" height="14" fill="#fff7e6" stroke="#d9a51f"/>'+sfTxt(112,90,"SOL",10,"#9a720e")+
+   '<path d="M118,118 L118,86 L238,86" fill="none" stroke="#0f766e" stroke-width="2"/>'+
+   '<path d="M172,118 L172,74 L272,74" fill="none" stroke="#0f766e" stroke-width="2"/>'+
+   '<rect x="228" y="52" width="76" height="44" fill="#e3f5e6" stroke="#2e9e5b" stroke-width="1.8"/>'+
+   '<rect x="256" y="52" width="10" height="44" fill="#2e9e5b"/>'+
+   '<line x1="266" y1="74" x2="322" y2="74" stroke="#333" stroke-width="5"/>'+
+   sfTxt(266,42,"복동 실린더 Ø32",11.5)+
+   sfTxt(170,192,"압력 "+P.toFixed(2)+"MPa → 전진 추력 약 "+Math.round(F)+"N",13,"#14532d","middle",900));},
+ mes:function(){return sfSvg(SF_DEFS+
+   sfBox(95,8,150,36,"#eef4fb","#2563eb")+sfTxt(170,24,"ERP",13)+sfTxt(170,39,"수주·재고·원가",10.5,"#666")+
+   sfArrow(170,46,170,60)+sfArrow(185,60,185,46)+
+   sfBox(95,62,150,40,"#e3f5e6","#2e9e5b")+sfTxt(170,79,"MES",13)+sfTxt(170,95,"작업지시·추적·품질",10.5,"#666")+
+   sfArrow(170,104,170,118)+sfArrow(185,118,185,104)+
+   sfBox(95,120,150,36,"#fff7e6","#d9a51f")+sfTxt(170,136,"SCADA · PLC",12)+sfTxt(170,151,"설비 제어·수집",10.5,"#666")+
+   sfBox(8,62,76,40,"#fdf1ec","#e0653a")+sfTxt(46,79,"BOM",12)+sfTxt(46,95,"부품 목록",10,"#666")+
+   sfBox(256,62,76,40,"#fdf1ec","#e0653a")+sfTxt(294,79,"BOP",12)+sfTxt(294,95,"공정 정보",10,"#666")+
+   sfArrow(86,82,93,82)+sfArrow(254,82,247,82)+
+   sfTxt(170,182,"ISA-95 계층 구조",11.5,"#666"));}
+};
+var SF_FIG_CTRL={
+ step:{min:0.4,max:3,step:0.1,val:1,label:"시정수 T",fmt:function(v){return v.toFixed(1)+" s";}},
+ scaling:{min:0,max:4000,step:50,val:2000,label:"디지털 원시값",fmt:function(v){return Math.round(v)+" / 4000";}},
+ motor:{min:0,max:100,step:5,val:50,label:"부하 토크",fmt:function(v){return Math.round(v)+" %";}},
+ subnet:{min:8,max:30,step:1,val:24,label:"프리픽스",fmt:function(v){return "/"+Math.round(v);}},
+ pneumatic:{min:0.2,max:0.8,step:0.05,val:0.5,label:"공급 압력",fmt:function(v){return v.toFixed(2)+" MPa";}}
+};
+</script>
+<script>
+"use strict";
+/* ---------- 문제은행 (출제기준 기반 예상·변형 문제) ----------
+   [과목, 장(전역 인덱스), 질문, 보기4, 정답인덱스, 해설] */
+var SF_Q=[
+/* ===== 1과목 자동제어 ===== */
+[0,0,"폐루프 제어에서 출력을 측정하여 목표값과 비교하는 요소는?",["조절부","검출부","조작부","증폭부"],1,"검출부(센서)가 출력을 측정해 비교부로 되돌리는 것이 피드백의 핵심이다."],
+[0,0,"1차 지연 요소 G(s)=K/(Ts+1)에 단위 계단 입력을 가했을 때, 시정수 T가 지난 시점의 출력은 최종값의 약 몇 %인가?",["36.8%","50%","63.2%","86.5%"],2,"y(T)=K(1-e^-1)=K×0.632로 최종값의 63.2%에 도달한다."],
+[0,0,"PID 제어에서 잔류 편차(오프셋)를 제거하는 동작은?",["P 동작","I 동작","D 동작","온오프 동작"],1,"적분(I) 동작은 편차의 누적에 비례해 오프셋을 없앤다."],
+[0,0,"편차의 변화율에 비례하여 조작량을 내는 동작은?",["비례 동작","적분 동작","미분 동작","정치 동작"],2,"미분(D) 동작은 편차가 변하는 속도에 반응해 과도 응답을 개선한다."],
+[0,0,"주파수 응답에서 이득이 -3dB가 되는 주파수를 무엇이라 하는가?",["공진 주파수","차단 주파수","고유 주파수","표본화 주파수"],1,"차단주파수는 이득이 -3dB(진폭비 약 0.707)가 되는 지점이다."],
+[0,0,"이득을 데시벨로 표시하는 식으로 옳은 것은?",["10·log(출력/입력)","20·log(출력/입력)","log(출력/입력)","(출력/입력)×100"],1,"전압·진폭비의 dB 환산은 20·log₁₀(출력/입력)이다."],
+[0,0,"2차 시스템에서 감쇠비 ζ가 1보다 작을 때의 계단 응답은?",["진동 없이 느리게 도달","오버슈트를 동반한 진동 응답","즉시 최종값 도달","발산"],1,"ζ<1인 부족감쇠에서는 오버슈트와 진동이 나타난다."],
+[0,0,"위치·속도 등 기계적 변위를 목표에 추종시키는 제어는?",["프로세스 제어","서보 기구","정치 제어","비율 제어"],1,"서보 기구는 위치·속도·자세 같은 기계량을 추종한다."],
+[0,1,"PLC 스캔 사이클의 올바른 순서는?",["연산 → 입력 읽기 → 출력 갱신","입력 읽기 → 연산 → 출력 갱신","출력 갱신 → 연산 → 입력 읽기","입력 읽기 → 출력 갱신 → 연산"],1,"입력 일괄 읽기, 프로그램 연산, 출력 일괄 갱신이 1스캔이다."],
+[0,1,"PLC 특수모듈과 CPU가 설정값·변환값을 교환하는 통로는?",["입출력 릴레이","버퍼메모리","타이머 영역","카운터 영역"],1,"아날로그·위치결정 등 특수모듈은 버퍼메모리를 통해 CPU와 데이터를 주고받는다."],
+[0,1,"트랜지스터 출력 모듈의 특징으로 옳은 것은?",["AC 부하 전용","DC 고속 스위칭에 적합","기계적 접점으로 수명 제한","응답이 가장 느림"],1,"트랜지스터 출력은 무접점으로 DC 부하의 고속 개폐에 적합하다."],
+[0,1,"정전 시에도 값을 유지해야 하는 생산 수량 저장에 적합한 디바이스 영역은?",["일반 내부 릴레이","래치(정전 유지) 영역","특수 릴레이","입력 릴레이"],1,"래치 영역으로 지정한 디바이스는 전원이 꺼져도 값을 유지한다."],
+[0,1,"프로그램에 같은 출력 코일이 중복될 때 최종 출력은?",["첫 번째 연산 결과","마지막 연산 결과","둘의 AND","둘의 OR"],1,"이중 코일에서는 마지막 연산 결과가 출력을 결정하므로 금지하는 것이 원칙이다."],
+[0,1,"1초 클록 같은 시스템 제공 신호를 얻는 디바이스는?",["데이터 레지스터","특수 릴레이","카운터","인덱스 레지스터"],1,"특수 릴레이는 상시 ON, 클록, 에러 플래그 등을 제공한다."],
+[0,2,"4~20mA 아날로그 신호가 현장에서 널리 쓰이는 주된 이유는?",["전압보다 빠르기 때문","단선 시 0mA로 떨어져 이상 검출이 가능하기 때문","배선이 1가닥이기 때문","노이즈가 전혀 없기 때문"],1,"라이브 제로 방식이라 4mA 미만이면 단선·이상을 검출할 수 있다."],
+[0,2,"12비트 A/D 변환 모듈의 분해능 단계 수는?",["1024단계","2048단계","4096단계","65536단계"],2,"2^12=4096단계이다. 16비트는 65536단계."],
+[0,2,"아날로그 입력의 평균 처리를 늘렸을 때의 효과로 옳은 것은?",["노이즈 감소, 응답 지연 증가","노이즈 증가, 응답 빨라짐","분해능 향상","전송 거리 증가"],0,"평균은 노이즈를 줄이지만 급격한 변화 검출이 늦어지는 트레이드오프가 있다."],
+[0,2,"D/A 변환 모듈의 용도로 적절한 것은?",["온도 센서 입력","인버터 속도 지령 출력","접점 입력","펄스 카운트"],1,"디지털 값을 전압·전류로 바꿔 인버터 지령, 비례밸브 개도 등에 쓴다."],
+[0,3,"STOP·비상정지 스위치를 b접점으로 배선하는 이유는?",["배선이 짧아지기 때문","단선되어도 정지 상태가 되기 때문","전류가 적게 흐르기 때문","자기유지가 쉬워지기 때문"],1,"b접점은 단선 시 회로가 끊겨 정지하므로 페일세이프가 된다."],
+[0,3,"자기유지 회로의 구성으로 옳은 것은?",["기동 접점과 자기 접점을 직렬 연결","기동 접점과 자기 접점을 병렬 연결","정지 접점과 자기 접점을 병렬 연결","코일 두 개를 직렬 연결"],1,"기동 버튼과 자기 접점을 병렬로 연결하면 버튼을 떼어도 유지된다."],
+[0,3,"신호가 OFF에서 ON으로 바뀌는 1스캔만 ON되는 접점은?",["b접점","상승 에지(미분) 접점","자기유지 접점","타이머 접점"],1,"상승 에지 접점은 1회 실행 처리에 적합하다."],
+[0,3,"정회전과 역회전 출력이 동시에 켜지지 않도록 막는 회로는?",["자기유지 회로","인터록 회로","스텝 회로","점멸 회로"],1,"인터록은 상대 동작 중 이쪽 기동을 금지한다."],
+[0,3,"온딜레이 타이머의 동작으로 옳은 것은?",["입력 즉시 접점 동작, 설정 시간 후 복귀","입력이 설정 시간 유지된 뒤 접점 동작","입력 펄스 수를 세어 동작","전원 투입 시 즉시 동작"],1,"온딜레이는 입력 유지 시간이 설정값에 도달하면 접점이 동작한다."],
+[0,4,"RS-485 통신의 특징으로 옳은 것은?",["1:1 단거리 전용","차동 신호로 장거리·다중 접속 가능","무선 통신","전압 신호 단일선"],1,"RS-485는 차동 신호 방식으로 노이즈에 강하고 멀티드롭이 가능하다."],
+[0,4,"Modbus RTU 프레임의 마지막에 붙어 오류를 검출하는 것은?",["패리티 비트","CRC","스톱 비트","체크 디지트"],1,"CRC로 프레임 전송 오류를 검출한다."],
+[0,4,"Modbus TCP의 기본 포트 번호는?",["80","443","502","102"],2,"Modbus TCP는 기본 포트 502를 사용한다."],
+[0,4,"디바이스 값을 강제로 바꿔 회로 반응을 시험하는 디버깅 기능은?",["트레이스","강제 ON/OFF","크로스 레퍼런스","스텝 실행"],1,"강제 입출력은 시험 후 반드시 해제해야 한다."],
+[0,4,"시리얼 통신에서 양쪽 장비가 반드시 일치시켜야 하는 항목이 아닌 것은?",["전송 속도","패리티","스톱 비트","케이블 색상"],3,"속도·데이터 비트·패리티·스톱 비트가 일치해야 정상 통신된다."],
+[0,5,"HMI 버튼 중 누르는 동안만 ON되는 방식은?",["토글 방식","모멘터리 방식","세트 방식","리셋 방식"],1,"모멘터리는 누르는 동안만 디바이스가 ON된다."],
+[0,5,"SCADA의 주된 기능으로 옳은 것은?",["기구 설계","중앙 감시·원격 제어·데이터 기록","프로그램 컴파일","배선 검사"],1,"SCADA는 설비 데이터를 수집해 감시·제어·기록한다."],
+[0,5,"HMI 경보 이력을 남기는 주된 목적은?",["화면 장식","간헐 이상 원인 분석","통신 속도 향상","전력 절감"],1,"발생·복귀 시각과 내용을 기록해 원인 분석에 쓴다."],
+[0,5,"HMI 수치 입력에 상하한을 설정하는 이유는?",["화면 밝기 조정","범위 밖 설정값 입력 방지","통신 부하 감소","버튼 수 감소"],1,"상하한으로 잘못된 설정값이 설비에 들어가는 것을 막는다."],
+[0,6,"전압 측정 시 멀티미터 연결 방법으로 옳은 것은?",["측정 대상과 직렬","측정 대상과 병렬","전원 차단 후 직렬","접지와 직렬"],1,"전압은 병렬, 전류는 직렬로 측정한다."],
+[0,6,"저항 측정 시 반드시 지켜야 할 사항은?",["전원을 켠 상태로 측정","전원을 끄고 측정","전류 레인지로 측정","리드를 단락한 채 측정"],1,"저항 측정은 무전원 상태에서 하며, 병렬 경로 영향을 고려한다."],
+[0,6,"절연 저항 측정 기기는?",["클램프 미터","메거(절연 저항계)","오실로스코프","주파수 카운터"],1,"메거는 높은 시험 전압으로 절연 상태를 측정한다."],
+[0,6,"계측기기의 정확도를 유지하기 위한 정기 활동은?",["교정(calibration)","윤활","청소만 실시","배터리 교체"],0,"정기 교정으로 측정 정확도를 보장하고 이력을 관리한다."],
+[0,6,"전선을 끊지 않고 전류를 측정하는 기기는?",["멀티미터","클램프 미터","메거","검전기"],1,"클램프 미터는 도체 주변 자기장으로 전류를 측정한다."],
+[0,7,"금속만 검출하고 수지·목재는 검출하지 못하는 근접센서는?",["정전용량형","유도형","광전형","초음파형"],1,"유도형은 금속 검출 전용, 정전용량형은 비금속도 검출한다."],
+[0,7,"센서 출력의 채터링을 방지하는 특성은?",["응답 주파수","히스테리시스(응차)","잔류 전압","누설 전류"],1,"검출·복귀 거리의 차이인 히스테리시스가 떨림을 막는다."],
+[0,7,"안정 검출을 위한 설정 거리 권장값은?",["정격 검출 거리와 동일","정격 검출 거리의 약 70% 이내","정격 검출 거리의 120%","거리 무관"],1,"정격의 70% 이내로 설정해야 온도·전압 변동에도 안정적이다."],
+[0,7,"PNP 출력 센서를 연결할 때 확인해야 할 것은?",["케이블 길이","PLC 입력 방식(싱크/소스)과의 정합","센서 색상","검출 거리 단위"],1,"NPN/PNP 출력과 PLC 입력 방식이 맞아야 정상 동작한다."],
+[0,7,"포크형 포토마이크로센서의 대표 용도는?",["온도 측정","원점·위치 검출","압력 측정","전류 측정"],1,"홈 사이 물체 통과를 검출해 원점·위치 검출에 쓴다."],
+[0,8,"유도전동기의 속도 제어를 위해 인버터가 함께 바꾸는 것은?",["주파수와 전압","전류와 저항","극수와 권선","역률과 효율"],0,"VVVF 방식으로 주파수와 전압을 함께 조절한다."],
+[0,8,"펄스 수에 비례해 회전각이 정해지며 과부하 시 탈조하는 모터는?",["서보 모터","스텝 모터","유도전동기","DC 모터"],1,"스텝 모터는 개루프 제어가 가능하나 탈조 위험이 있다."],
+[0,8,"서보 모터가 정밀 위치 제어를 할 수 있는 이유는?",["기어 감속","엔코더 피드백","큰 관성","고전압 구동"],1,"엔코더로 위치·속도를 되먹임해 폐루프 제어한다."],
+[0,8,"로봇·이송 장치에서 서보 드라이브와 상위 제어기의 통신 지령 방식으로 널리 쓰이는 것은?",["EtherCAT 등 실시간 이더넷","RS-232C만 사용","아날로그 전화선","적외선"],0,"실시간 이더넷으로 위치 지령과 상태를 고속 교환한다."]
+];
+</script>
+<script>
+"use strict";
+SF_Q.push(
+/* ===== 2과목 네트워크 일반 ===== */
+[1,9,"OSI 7계층에서 IP 주소와 경로 선택을 담당하는 계층은?",["데이터링크 계층","네트워크 계층","전송 계층","세션 계층"],1,"3계층 네트워크 계층이 IP 주소 기반 경로 선택을 한다."],
+[1,9,"스위치가 동작하는 OSI 계층은?",["1계층","2계층","3계층","4계층"],1,"스위치는 MAC 주소로 프레임을 전달하는 2계층 장비다."],
+[1,9,"송신 측에서 상위 계층 데이터에 헤더를 붙여 내려보내는 과정은?",["역캡슐화","캡슐화","라우팅","스위칭"],1,"캡슐화는 송신 시, 역캡슐화는 수신 시 일어난다."],
+[1,9,"MAC 주소의 길이는?",["32비트","48비트","64비트","128비트"],1,"MAC 주소는 48비트 물리 주소이다."],
+[1,9,"IEEE 802.11 표준이 규정하는 것은?",["이더넷","무선 LAN","블루투스","광통신"],1,"802.11은 무선 LAN, 802.3은 이더넷 표준이다."],
+[1,9,"패킷 교환 방식의 특징으로 옳은 것은?",["전용 회선 점유","데이터를 패킷으로 나눠 자원 공유","음성 전용","연결 설정 필수"],1,"패킷 교환은 자원을 공유해 효율이 높다."],
+[1,10,"도메인 이름을 IP 주소로 변환하는 프로토콜은?",["DHCP","DNS","FTP","SNMP"],1,"DNS는 이름 해석, DHCP는 IP 자동 할당이다."],
+[1,10,"HTTPS의 기본 포트 번호는?",["80","443","8080","53"],1,"HTTP 80, HTTPS 443이다."],
+[1,10,"메일 발송에 사용하는 프로토콜은?",["POP3","IMAP","SMTP","FTP"],2,"SMTP는 발송, POP3/IMAP은 수신이다."],
+[1,10,"네트워크 장비 감시·관리에 사용하는 프로토콜은?",["SNMP","Telnet","HTTP","ARP"],0,"SNMP는 장비 상태 수집과 관리에 쓴다."],
+[1,10,"평문 전송이라 보안상 SSH로 대체되는 원격 접속 프로토콜은?",["FTP","Telnet","DNS","NTP"],1,"Telnet은 암호화가 없어 SSH 사용이 권장된다."],
+[1,10,"발행/구독 방식으로 IoT 센서 데이터 전송에 적합한 경량 프로토콜은?",["FTP","MQTT","Telnet","POP3"],1,"MQTT는 pub/sub 방식의 경량 메시징 프로토콜이다."],
+[1,10,"HTTP 상태 코드 404의 의미는?",["요청 성공","요청한 자원 없음","서버 오류","인증 필요"],1,"200 성공, 404 없음, 500 서버 오류이다."],
+[1,11,"TCP 연결 수립 과정의 이름과 순서는?",["2-way handshake","3-way handshake: SYN→SYN+ACK→ACK","4-way handshake","연결 없이 전송"],1,"TCP는 3-way handshake로 연결을 맺는다."],
+[1,11,"UDP가 적합한 응용은?",["파일 전송","실시간 영상·DNS 조회","전자 메일","웹 문서"],1,"UDP는 오버헤드가 적어 실시간성과 단순 조회에 적합하다."],
+[1,11,"사설 IP 주소 대역이 아닌 것은?",["10.0.0.0/8","172.16.0.0/12","192.168.0.0/16","8.8.8.0/24"],3,"8.8.8.0/24는 공인 주소 대역이다."],
+[1,11,"IP 주소로 MAC 주소를 알아내는 프로토콜은?",["DHCP","ARP","ICMP","DNS"],1,"ARP는 IP→MAC 주소 변환을 수행한다."],
+[1,11,"IPv6 주소의 길이는?",["32비트","64비트","128비트","256비트"],2,"IPv6는 128비트 주소 체계를 쓴다."],
+[1,11,"다른 네트워크로 나가는 출구 역할을 하는 장비 주소는?",["브로드캐스트 주소","기본 게이트웨이","루프백 주소","MAC 주소"],1,"기본 게이트웨이는 라우터의 주소로 설정한다."],
+[1,12,"저전력 메시 네트워크로 센서망에 적합한 무선 기술은?",["Wi-Fi","지그비(Zigbee)","NFC","RFID"],1,"지그비는 저전력·메시 구조로 센서 네트워크에 적합하다."],
+[1,12,"2.4GHz Wi-Fi가 5GHz보다 유리한 점은?",["속도","도달 거리와 벽 투과","채널 수","간섭 없음"],1,"2.4GHz는 도달 거리가 길고 장애물 투과가 좋다."],
+[1,12,"메시지 큐 미들웨어의 장점으로 옳은 것은?",["수신 측 장애 시 데이터 보관·재전송 가능","암호화 자동 수행","대역폭 무한 확장","IP 주소 자동 생성"],0,"생산자와 소비자를 분리해 장애 시에도 데이터를 지킨다."],
+[1,12,"미들웨어의 설명으로 옳은 것은?",["운영체제 커널","응용 사이 데이터 교환·연결을 중개하는 소프트웨어","네트워크 케이블","백신 프로그램"],1,"미들웨어는 분산 시스템의 연결·교환을 중개한다."],
+[1,13,"정보보안 3요소(CIA)에 해당하지 않는 것은?",["기밀성","무결성","가용성","익명성"],3,"CIA는 기밀성·무결성·가용성이다."],
+[1,13,"외부 공개 서버를 두는 완충 네트워크 구간은?",["DMZ","VLAN","VPN","LAN"],0,"DMZ에 공개 서버를 두어 내부망 직접 노출을 막는다."],
+[1,13,"침입을 탐지하고 차단까지 수행하는 보안 장비는?",["IDS","IPS","허브","리피터"],1,"IDS는 탐지, IPS는 탐지 후 차단까지 한다."],
+[1,13,"공중망 위에 암호화 터널을 만들어 원격 접속하는 기술은?",["NAT","VPN","DHCP","VLAN"],1,"VPN은 암호화 터널로 안전한 원격 연결을 제공한다."],
+[1,13,"설비망(OT)과 업무망(IT)을 나누는 보안 조치는?",["망분리","포트 포워딩","브로드캐스트","미러링"],0,"망분리로 침해가 설비망으로 확산되는 것을 막는다."],
+[1,13,"대량 트래픽으로 서비스를 마비시키는 공격은?",["스푸핑","DDoS","피싱","스니핑"],1,"DDoS는 분산 서비스 거부 공격이다."],
+[1,14,"MAC 주소 테이블을 보고 목적지 포트로만 전달하는 장비는?",["허브","스위치","리피터","모뎀"],1,"스위치는 MAC 테이블 기반 전달로 충돌 도메인을 분리한다."],
+[1,14,"하나의 스위치를 논리적으로 여러 네트워크로 나누는 기술은?",["NAT","VLAN","VPN","QoS"],1,"VLAN은 브로드캐스트 도메인을 논리적으로 분리한다."],
+[1,14,"제어 평면과 데이터 평면을 분리해 소프트웨어로 네트워크를 제어하는 기술은?",["SDN","TSN","PoE","LACP"],0,"SDN은 네트워크 제어를 소프트웨어로 집중한다."],
+[1,14,"이더넷에서 확정적 지연을 보장해 산업 제어에 쓰이는 기술은?",["Wi-Fi","TSN","블루투스","NFC"],1,"TSN(시간 민감 네트워킹)은 실시간 이더넷 기술이다."],
+[1,14,"현재 LAN에서 가장 일반적인 토폴로지는?",["버스형","스타형","토큰링형","완전 메시형"],1,"중앙 스위치 중심의 스타형이 표준이다."],
+[1,14,"라우터가 분리하는 것은?",["충돌 도메인만","브로드캐스트 도메인","물리 신호","전원"],1,"라우터는 브로드캐스트 도메인을 분리한다."],
+/* ===== 3과목 스마트공장 시스템 ===== */
+[2,15,"스마트센서의 구성 요소가 아닌 것은?",["센싱 소자","신호 처리·A/D 변환","통신 인터페이스","유압 펌프"],3,"스마트센서는 센싱·처리·통신을 일체화한 센서다."],
+[2,15,"IO-Link의 특징으로 옳은 것은?",["무선 메시 네트워크","센서-마스터 간 점대점 양방향 인터페이스","전원 공급 전용","광통신 방식"],1,"IO-Link는 파라미터 설정과 진단을 양방향으로 주고받는다."],
+[2,15,"제품 이력과 물류 추적에 태그 ID를 무선으로 읽는 기술은?",["바코드 인쇄","RFID","적외선","초음파"],1,"RFID는 무선 식별로 이력 추적에 쓴다."],
+[2,15,"비전 센서(스마트 카메라)가 상위로 주로 보내는 것은?",["원본 이미지 전체","검사 결과 코드","전원 상태만","조명 밝기"],1,"내부 이미지 처리 후 결과 코드만 전송하는 것이 일반적이다."],
+[2,16,"수직 다관절 로봇의 표준 축 수는?",["3축","4축","6축","8축"],2,"수직 다관절은 6축이 표준이다."],
+[2,16,"고속 픽앤플레이스에 적합한 로봇 형태는?",["스카라 로봇","델타 로봇","직교 로봇","수직 다관절"],1,"델타 로봇은 병렬 구조로 고속 이동에 적합하다."],
+[2,16,"로봇 가반하중 선정 시 반드시 포함해야 하는 것은?",["케이블 길이","툴(엔드이펙터) 무게","바닥 재질","조명 밝기"],1,"공작물과 툴 무게를 합쳐 여유 있게 선정한다."],
+[2,16,"티칭 모드에서 적용되는 안전 조치로 옳은 것은?",["최고 속도 운전","저속 제한과 데드맨 스위치","안전문 개방 운전","비상정지 무효화"],1,"티칭은 저속·데드맨 스위치 조건에서 수행한다."],
+[2,16,"협동로봇 안전 관련 국제 규격으로 옳은 것은?",["ISO 9001","ISO/TS 15066","ISO 14001","IEC 61131"],1,"ISO/TS 15066은 협동로봇 안전 기술사양이다."],
+[2,16,"로봇 관절 속도가 급증해 경로를 피해야 하는 지점은?",["원점","특이점(싱귤래리티)","대기 위치","툴 중심점"],1,"특이점 부근에서는 자세 제어가 불안정해진다."],
+[2,17,"서로 다른 프로토콜을 변환해 상위 시스템과 연결하는 장치는?",["허브","게이트웨이","리피터","스위치"],1,"게이트웨이는 프로토콜 변환을 담당한다."],
+[2,17,"여러 장비 데이터의 시각을 일치시키기 위한 기술은?",["DHCP","NTP 시간 동기화","NAT","VLAN"],1,"NTP로 시각을 맞춰야 이력 분석이 가능하다."],
+[2,17,"네트워크 단절 구간 데이터 손실을 막는 수집 장치 기능은?",["버퍼링·재전송","압축 해제","화면 표시","전원 절약"],0,"버퍼에 보관했다가 복구 후 재전송한다."],
+[2,17,"PC 기반 제어의 단점으로 옳은 것은?",["연산 성능 부족","실시간성 보장과 안정성 확보 과제","IT 연동 불가","화면 표시 불가"],1,"PC는 연산·연동에 강하지만 실시간성 보장이 과제다."],
+[2,18,"5/2 밸브의 의미는?",["5위치 2포트","5포트 2위치","5bar 2위치","5mm 2포트"],1,"앞 숫자가 포트 수, 뒤 숫자가 위치 수이다."],
+[2,18,"공급 공기의 정화·압력 조정·윤활을 담당하는 유닛은?",["FRL 유닛","서보 드라이브","인버터","리미터"],0,"필터·레귤레이터·루브리케이터 조합이다."],
+[2,18,"복동 실린더의 특징은?",["스프링 복귀","양방향 공기압 구동","단방향만 구동","회전 운동 전용"],1,"복동은 전진·후진 모두 공기압으로 구동한다."],
+[2,18,"실린더 속도 제어에서 일반적으로 사용하는 방식은?",["미터 인","미터 아웃","자유 배기","압력 제어만"],1,"배기 측을 조이는 미터 아웃이 안정적이다."],
+[2,18,"1bar를 MPa로 환산하면?",["0.01MPa","0.1MPa","1MPa","10MPa"],1,"1bar=100kPa=0.1MPa이다."],
+[2,19,"ERP와 설비 제어 사이에서 작업 지시·공정 추적을 담당하는 시스템은?",["MES","CAD","CAM","CRM"],0,"MES는 제조 실행 계층이다."],
+[2,19,"제품 구성 부품 목록을 뜻하는 것은?",["BOP","BOM","MRP","POP"],1,"BOM은 부품 목록, BOP는 공정 정보이다."],
+[2,19,"관계형 DB에서 각 행을 유일하게 식별하는 것은?",["외래키","기본키(PK)","인덱스","뷰"],1,"기본키가 행을 식별하고 외래키가 테이블을 연결한다."],
+[2,19,"SQL에서 데이터를 조회하는 명령은?",["INSERT","SELECT","UPDATE","DELETE"],1,"SELECT 조회, INSERT 추가, UPDATE 수정, DELETE 삭제이다."],
+[2,19,"ISA-95 계층에서 MES의 레벨은?",["레벨 1","레벨 2","레벨 3","레벨 4"],2,"ERP 레벨4, MES 레벨3, SCADA 레벨2, PLC 레벨1이다."]
+);
+</script>
+<script>
+"use strict";
+/* ---------- 계산형 변형 문제 생성기 ---------- */
+function sfGenQ(s,ch,text,correct,distractors,exp,seed){
+  var opts=[String(correct)],seen={};seen[String(correct)]=1;
+  distractors.forEach(function(d){d=String(d);if(!seen[d]&&opts.length<4){seen[d]=1;opts.push(d);}});
+  var fill=2;while(opts.length<4){var cand=String(correct)+" ("+(fill++)+")";if(!seen[cand]){seen[cand]=1;opts.push(cand);}}
+  var pos=((seed||0)%4+4)%4,tmp=opts[0];opts[0]=opts[pos];opts[pos]=tmp;
+  SF_Q.push([s,ch,text,opts,pos,exp]);
+}
+function sfNum(n,d){return (Math.round(n*Math.pow(10,d||0))/Math.pow(10,d||0)).toLocaleString("ko-KR");}
+(function(){
+ var i,v;
+ /* 1과목: 스케일링 */
+ [500,1000,1500,2500,3000,3500].forEach(function(raw,i){
+   var eng=raw/4000*100;
+   sfGenQ(0,2,"4~20mA 입력이 디지털 0~4000으로 변환되고 측정 범위가 0~100℃인 온도 센서에서, 디지털값이 "+raw+"일 때 온도는?",
+     eng+"℃",[(eng+12.5)+"℃",Math.max(0,eng-12.5)+"℃",(raw/40+25)+"℃"],
+     "공학값 = "+raw+"/4000×100 = "+eng+"℃. 4mA가 0, 20mA가 4000에 대응한다.",i);
+ });
+ [800,1600,2400,3200].forEach(function(raw,i){
+   var bar=raw/4000*10;
+   sfGenQ(0,2,"압력 센서(0~10bar)의 A/D 변환값(0~4000)이 "+raw+"일 때 압력은?",
+     bar+"bar",[(bar+2.5)+"bar",Math.max(0,bar-2.5)+"bar",(bar*2)+"bar"],
+     raw+"/4000×10 = "+bar+"bar이다.",i+1);
+ });
+ /* 옴의 법칙·전력 */
+ [[24,12],[12,4],[24,8],[5,10],[48,16],[100,25]].forEach(function(p,i){
+   var cur=p[0]/p[1];
+   sfGenQ(0,6,p[0]+"V 전원에 "+p[1]+"Ω 저항을 연결했을 때 흐르는 전류는?",
+     cur+"A",[sfNum(cur*2,2)+"A",sfNum(cur/2,2)+"A",sfNum(p[0]*p[1]/100,2)+"A"],
+     "I=V/R="+p[0]+"/"+p[1]+"="+cur+"A이다.",i);
+ });
+ [[24,2],[12,3],[100,5],[220,10]].forEach(function(p,i){
+   sfGenQ(0,6,p[0]+"V에서 "+p[1]+"A를 소비하는 부하의 전력은?",
+     (p[0]*p[1])+"W",[(p[0]/p[1])+"W",(p[0]*p[1]*2)+"W",(p[0]+p[1])+"W"],
+     "P=V·I="+p[0]+"×"+p[1]+"="+(p[0]*p[1])+"W이다.",i+2);
+ });
+ /* 합성저항 */
+ [[10,10],[20,30],[12,6],[40,40]].forEach(function(p,i){
+   var par=p[0]*p[1]/(p[0]+p[1]);
+   sfGenQ(0,6,p[0]+"Ω과 "+p[1]+"Ω 저항을 병렬 연결한 합성저항은?",
+     par+"Ω",[(p[0]+p[1])+"Ω",Math.min(p[0],p[1])+"Ω",(par*2)+"Ω"],
+     "병렬 합성 = ("+p[0]+"×"+p[1]+")/("+p[0]+"+"+p[1]+") = "+par+"Ω으로, 가장 작은 저항보다 작다.",i+1);
+ });
+ /* 타이머 설정 */
+ [0.5,1.5,2,3,5,10].forEach(function(t,i){
+   sfGenQ(0,3,"100ms 단위 타이머로 "+t+"초를 설정하려면 설정값은?",
+     "K"+Math.round(t*10),["K"+Math.round(t*100),"K"+Math.round(t),"K"+Math.round(t*5)],
+     t+"초 ÷ 0.1초 = "+Math.round(t*10)+"이므로 K"+Math.round(t*10)+"이다.",i);
+ });
+ /* 시정수 도달 */
+ [0.5,1,2,4].forEach(function(T,i){
+   sfGenQ(0,0,"시정수 T="+T+"초인 1차 지연 요소가 최종값의 약 99%에 도달하는 데 걸리는 시간은 대략?",
+     (T*5)+"초",[(T*2)+"초",(T*3)+"초",(T*10)+"초"],
+     "약 5T에서 99.3%에 도달하므로 "+(T*5)+"초이다.",i+3);
+ });
+ /* 모터 동기속도 */
+ [[60,2],[60,4],[60,6],[50,4],[30,4],[120,4]].forEach(function(p,i){
+   var ns=120*p[0]/p[1];
+   sfGenQ(0,8,"주파수 "+p[0]+"Hz, "+p[1]+"극 유도전동기의 동기속도는?",
+     sfNum(ns)+"rpm",[sfNum(ns/2)+"rpm",sfNum(ns*2)+"rpm",sfNum(ns-200)+"rpm"],
+     "Ns=120f/P=120×"+p[0]+"/"+p[1]+"="+sfNum(ns)+"rpm이다.",i);
+ });
+ /* 토크 */
+ [[1.5,1500],[3,1500],[0.75,3000],[5.5,1000]].forEach(function(p,i){
+   var tq=9550*p[0]/p[1];
+   sfGenQ(0,8,"출력 "+p[0]+"kW, 회전수 "+sfNum(p[1])+"rpm인 모터의 토크는 약?",
+     sfNum(tq,1)+"N·m",[sfNum(tq*2,1)+"N·m",sfNum(tq/2,1)+"N·m",sfNum(tq*10,1)+"N·m"],
+     "T=9550×P/N=9550×"+p[0]+"/"+p[1]+"≈"+sfNum(tq,1)+"N·m이다.",i+1);
+ });
+ /* 진수 변환 */
+ [[10,"1010"],[13,"1101"],[25,"11001"],[7,"111"],[15,"1111"],[20,"10100"]].forEach(function(p,i){
+   sfGenQ(0,3,"10진수 "+p[0]+"을 2진수로 나타내면?",
+     p[1],[p[1].split("").reverse().join(""),(parseInt(p[1],2)+1).toString(2),(parseInt(p[1],2)-1).toString(2)],
+     p[0]+"을 2로 나눈 나머지를 거꾸로 읽으면 "+p[1]+"이다.",i);
+ });
+ [[255,"FF"],[16,"10"],[160,"A0"],[60,"3C"]].forEach(function(p,i){
+   sfGenQ(0,3,"10진수 "+p[0]+"을 16진수로 나타내면?",
+     p[1],[String(p[0]),p[1].split("").reverse().join(""),(p[0]+1).toString(16).toUpperCase()],
+     p[0]+" = 0x"+p[1]+"이다. PLC 데이터 레지스터 표시에 자주 쓰인다.",i+2);
+ });
+ /* 통신 전송 시간 */
+ [[9600,960],[19200,1920],[9600,480]].forEach(function(p,i){
+   var sec=p[1]*10/p[0];
+   sfGenQ(0,4,p[0]+"bps 시리얼 통신(문자당 10비트)으로 "+sfNum(p[1])+"문자를 전송하는 데 걸리는 시간은?",
+     sec+"초",[(sec*2)+"초",(sec/2)+"초",(sec*8)+"초"],
+     "전체 비트 "+sfNum(p[1]*10)+" ÷ "+p[0]+"bps = "+sec+"초이다.",i);
+ });
+ /* 분해능 전압 */
+ [[12,10],[10,5],[16,10]].forEach(function(p,i){
+   var step=p[1]/Math.pow(2,p[0])*1000;
+   sfGenQ(0,2,p[0]+"비트 A/D 변환기로 0~"+p[1]+"V를 변환할 때 1단계(LSB)에 해당하는 전압은 약?",
+     sfNum(step,2)+"mV",[sfNum(step*2,2)+"mV",sfNum(step/2,2)+"mV",sfNum(step*10,2)+"mV"],
+     p[1]+"V ÷ 2^"+p[0]+" ≈ "+sfNum(step,2)+"mV이다.",i+1);
+ });
+ /* 2과목: 서브넷 호스트 수 */
+ [24,25,26,27,28,29,30].forEach(function(p,i){
+   var hosts=Math.pow(2,32-p)-2;
+   sfGenQ(1,11,"/"+p+" 서브넷에서 사용 가능한 호스트 수는?",
+     hosts+"개",[(hosts+2)+"개",Math.max(0,hosts-2)+"개",(hosts*2+2)+"개"],
+     "2^(32-"+p+")-2 = "+hosts+"개. 네트워크·브로드캐스트 주소를 제외한다.",i);
+ });
+ /* 서브넷 마스크 */
+ [[24,"255.255.255.0"],[25,"255.255.255.128"],[26,"255.255.255.192"],[16,"255.255.0.0"],[8,"255.0.0.0"]].forEach(function(p,i){
+   sfGenQ(1,11,"프리픽스 /"+p[0]+"에 대응하는 서브넷 마스크는?",
+     p[1],["255.255.255.0","255.255.0.0","255.255.255.240"].filter(function(x){return x!==p[1];}),
+     "/"+p[0]+"은 앞에서 "+p[0]+"비트가 1인 마스크 "+p[1]+"이다.",i+1);
+ });
+ /* 전송 시간 */
+ [[100,100],[50,100],[200,1000],[10,10]].forEach(function(p,i){
+   var sec=p[0]*8/p[1];
+   sfGenQ(1,9,p[0]+"MB 파일을 "+p[1]+"Mbps 회선으로 전송하는 데 걸리는 시간은? (오버헤드 무시)",
+     sec+"초",[(p[0]/p[1])+"초",(sec*2)+"초",(sec/2)+"초"],
+     p[0]+"MB="+p[0]*8+"Mbit이므로 "+p[0]*8+"/"+p[1]+"="+sec+"초이다. 바이트와 비트를 구분해야 한다.",i);
+ });
+ /* 네트워크 주소 */
+ [[192,168,1,130,25,"192.168.1.128"],[192,168,1,70,26,"192.168.1.64"],[10,0,5,200,24,"10.0.5.0"],[172,16,3,90,27,"172.16.3.64"]].forEach(function(p,i){
+   var ip=p.slice(0,4).join(".");
+   sfGenQ(1,11,"IP 주소 "+ip+"/"+p[4]+"가 속한 네트워크 주소는?",
+     p[5],[ip,p.slice(0,3).join(".")+".0",p.slice(0,3).join(".")+".255"].filter(function(x){return x!==p[5];}),
+     "호스트 비트를 0으로 만든 "+p[5]+"가 네트워크 주소이다.",i+2);
+ });
+ /* 2진 옥텟 */
+ [[192,"11000000"],[168,"10101000"],[255,"11111111"],[128,"10000000"]].forEach(function(p,i){
+   sfGenQ(1,11,"IP 주소 옥텟 "+p[0]+"을 2진수로 나타내면?",
+     p[1],[p[1].split("").reverse().join(""),(p[0]-1).toString(2).padStart(8,"0"),(p[0]>>1).toString(2).padStart(8,"0")],
+     p[0]+" = "+p[1]+"(2)이다.",i);
+ });
+ /* 3과목: 실린더 추력 */
+ [[32,0.5],[40,0.5],[50,0.6],[25,0.4],[63,0.5]].forEach(function(p,i){
+   var F=p[1]*1e6*Math.PI*Math.pow(p[0]/1000,2)/4;
+   sfGenQ(2,18,"내경 Ø"+p[0]+"mm 복동 실린더에 "+p[1]+"MPa의 공기를 공급할 때 전진 추력은 약?",
+     sfNum(Math.round(F))+"N",[sfNum(Math.round(F*2))+"N",sfNum(Math.round(F/2))+"N",sfNum(Math.round(F*10))+"N"],
+     "F=P×A="+p[1]+"×10⁶×π×("+p[0]/1000+")²/4 ≈ "+sfNum(Math.round(F))+"N이다.",i);
+ });
+ /* 압력 환산 */
+ [[5,500],[6,600],[3,300],[8,800]].forEach(function(p,i){
+   sfGenQ(2,18,p[0]+"bar를 kPa로 환산하면?",
+     p[1]+"kPa",[(p[1]/10)+"kPa",(p[1]*10)+"kPa",p[0]+"kPa"],
+     "1bar=100kPa이므로 "+p[0]+"bar="+p[1]+"kPa이다.",i+1);
+ });
+ /* 가반하중 */
+ [[3,1.2,0.8],[5,2.5,1.5],[10,6,3],[7,4,2]].forEach(function(p,i){
+   sfGenQ(2,16,"가반하중 "+p[0]+"kg 로봇에 툴 "+p[1]+"kg을 장착했을 때, 여유를 고려하지 않은 공작물 최대 무게는?",
+     sfNum(p[0]-p[1],1)+"kg",[p[0]+"kg",sfNum(p[0]-p[1]-p[2],1)+"kg",sfNum(p[0]+p[1],1)+"kg"],
+     "가반하중에서 툴 무게를 빼야 하므로 "+p[0]+"-"+p[1]+"="+sfNum(p[0]-p[1],1)+"kg이다.",i);
+ });
+ /* 택트 타임·생산량 */
+ [[3600,600],[28800,2400],[3600,900]].forEach(function(p,i){
+   sfGenQ(2,19,"가동 시간 "+sfNum(p[0])+"초 동안 "+sfNum(p[1])+"개를 생산해야 할 때 택트 타임은?",
+     (p[0]/p[1])+"초/개",[(p[1]/p[0]*60)+"초/개",(p[0]/p[1]*2)+"초/개",(p[0]/p[1]/2)+"초/개"],
+     "택트 타임 = 가동 시간 ÷ 필요 생산량 = "+sfNum(p[0])+"/"+sfNum(p[1])+"="+(p[0]/p[1])+"초/개이다.",i);
+ });
+ [[12,300],[10,360],[15,240]].forEach(function(p,i){
+   sfGenQ(2,19,"사이클 타임이 "+p[0]+"초인 설비의 시간당 생산량(UPH)은?",
+     p[1]+"개/시간",[(p[1]/2)+"개/시간",(p[1]*2)+"개/시간",(3600/(p[0]*2))+"개/시간"],
+     "3600÷"+p[0]+"="+p[1]+"개/시간이다.",i+2);
+ });
+ /* OEE */
+ [[90,95,99],[80,90,95],[95,90,98]].forEach(function(p,i){
+   var oee=p[0]*p[1]*p[2]/10000;
+   sfGenQ(2,19,"시간가동률 "+p[0]+"%, 성능가동률 "+p[1]+"%, 양품률 "+p[2]+"%일 때 설비종합효율(OEE)은?",
+     sfNum(oee,1)+"%",[sfNum((p[0]+p[1]+p[2])/3,1)+"%",sfNum(oee+5,1)+"%",sfNum(oee-10,1)+"%"],
+     "OEE = "+p[0]+"%×"+p[1]+"%×"+p[2]+"% ≈ "+sfNum(oee,1)+"%이다.",i);
+ });
+ /* 저장 용량 */
+ [[10,1,86400],[20,10,3600],[5,100,3600]].forEach(function(p,i){
+   var bytes=p[0]*p[1]*p[2]*8;
+   sfGenQ(2,17,p[0]+"개 채널을 "+p[1]+"Hz로 수집하고 채널당 8바이트로 저장할 때, "+sfNum(p[2])+"초분 데이터 용량은 약?",
+     sfNum(bytes/1048576,1)+"MB",[sfNum(bytes/1048576*2,1)+"MB",sfNum(bytes/1048576/2,1)+"MB",sfNum(bytes/1048576*8,1)+"MB"],
+     p[0]+"×"+p[1]+"×"+sfNum(p[2])+"×8바이트 ≈ "+sfNum(bytes/1048576,1)+"MB이다.",i+1);
+ });
+ /* 불량률 ppm */
+ [[5,10000],[25,50000],[3,1000]].forEach(function(p,i){
+   var ppm=p[0]/p[1]*1000000;
+   sfGenQ(2,19, sfNum(p[1])+"개 중 불량이 "+p[0]+"개일 때 불량률은 몇 ppm인가?",
+     sfNum(ppm)+"ppm",[sfNum(ppm*10)+"ppm",sfNum(ppm/10)+"ppm",sfNum(ppm/100)+"ppm"],
+     p[0]+"/"+sfNum(p[1])+"×1,000,000 = "+sfNum(ppm)+"ppm이다.",i);
+ });
+})();
+</script>
+<script>
+"use strict";
+/* ---------- 문제은행 확장 (2·3과목 변형) ---------- */
+(function(){
+ /* 포트 번호 */
+ [["HTTP",80],["HTTPS",443],["DNS",53],["FTP 제어",21],["SSH",22],["Telnet",23],["SMTP",25],["POP3",110],["IMAP",143],["SNMP",161],["DHCP 서버",67],["NTP",123]].forEach(function(p,i){
+   var others=[80,443,53,21,22,23,25,110,143,161,67,123,502,102].filter(function(x){return x!==p[1];});
+   sfGenQ(1,10,p[0]+" 프로토콜의 기본 포트 번호는?",String(p[1]),
+     [String(others[i%others.length]),String(others[(i+3)%others.length]),String(others[(i+6)%others.length])],
+     p[0]+"의 기본 포트는 "+p[1]+"이다.",i);
+ });
+ /* 계층-장비/프로토콜 */
+ [["라우터","3계층 네트워크"],["브리지","2계층 데이터링크"],["허브","1계층 물리"],["TCP","4계층 전송"],["HTTP","7계층 응용"],["IP","3계층 네트워크"]].forEach(function(p,i){
+   sfGenQ(1,9,p[0]+"가 동작하는 OSI 계층은?",p[1],
+     ["1계층 물리","2계층 데이터링크","3계층 네트워크","4계층 전송","7계층 응용"].filter(function(x){return x!==p[1];}).slice(0,3),
+     p[0]+"는 "+p[1]+" 계층에서 동작한다.",i+1);
+ });
+ /* 사설 IP 판정 */
+ [["192.168.10.5",true],["10.20.30.40",true],["172.20.1.1",true],["172.32.1.1",false],["8.8.4.4",false],["203.0.113.7",false]].forEach(function(p,i){
+   sfGenQ(1,11,"IP 주소 "+p[0]+"에 대한 설명으로 옳은 것은?",
+     p[1]?"사설 IP 주소이다":"공인 IP 주소이다",
+     [p[1]?"공인 IP 주소이다":"사설 IP 주소이다","브로드캐스트 주소이다","루프백 주소이다"],
+     "사설 대역은 10/8, 172.16/12, 192.168/16이다. "+p[0]+"는 "+(p[1]?"사설":"공인")+" 주소이다.",i);
+ });
+ /* 브로드캐스트 주소 */
+ [[192,168,1,130,25,"192.168.1.255"],[192,168,1,70,26,"192.168.1.127"],[10,0,5,200,24,"10.0.5.255"],[172,16,3,90,27,"172.16.3.95"]].forEach(function(p,i){
+   var ip=p.slice(0,4).join(".");
+   sfGenQ(1,11,"IP 주소 "+ip+"/"+p[4]+" 서브넷의 브로드캐스트 주소는?",p[5],
+     [ip,p.slice(0,3).join(".")+".0",p.slice(0,3).join(".")+".1"].filter(function(x){return x!==p[5];}),
+     "호스트 비트를 모두 1로 만든 "+p[5]+"가 브로드캐스트 주소이다.",i+2);
+ });
+ /* 전송 시간 변형 */
+ [[25,50],[75,100],[500,1000],[5,100]].forEach(function(p,i){
+   var sec=p[0]*8/p[1];
+   sfGenQ(1,9,p[0]+"MB 데이터를 "+p[1]+"Mbps로 전송하는 시간은? (오버헤드 무시)",sec+"초",
+     [(p[0]/p[1])+"초",(sec*2)+"초",(sec/2)+"초"],
+     p[0]+"MB="+p[0]*8+"Mbit, "+p[0]*8+"/"+p[1]+"="+sec+"초이다.",i+1);
+ });
+ /* 3과목: 실린더 추력 변형 */
+ [[20,0.6],[32,0.7],[40,0.4],[50,0.5],[80,0.5]].forEach(function(p,i){
+   var F=p[1]*1e6*Math.PI*Math.pow(p[0]/1000,2)/4;
+   sfGenQ(2,18,"내경 Ø"+p[0]+"mm 실린더에 "+p[1]+"MPa를 공급할 때 전진 추력은 약?",
+     sfNum(Math.round(F))+"N",[sfNum(Math.round(F*2))+"N",sfNum(Math.round(F/2))+"N",sfNum(Math.round(F*5))+"N"],
+     "F=P×πD²/4 ≈ "+sfNum(Math.round(F))+"N이다.",i+1);
+ });
+ /* 압력 환산 변형 */
+ [[0.4,4],[0.6,6],[0.25,2.5],[0.8,8]].forEach(function(p,i){
+   sfGenQ(2,18,p[0]+"MPa를 bar로 환산하면?",p[1]+"bar",
+     [(p[1]/10)+"bar",(p[1]*10)+"bar",p[0]+"bar"],
+     "0.1MPa=1bar이므로 "+p[0]+"MPa="+p[1]+"bar이다.",i);
+ });
+ /* 가반하중 변형 */
+ [[6,2],[8,3],[12,4],[20,7]].forEach(function(p,i){
+   sfGenQ(2,16,"가반하중 "+p[0]+"kg, 툴 무게 "+p[1]+"kg일 때 공작물 최대 무게(여유 제외)는?",
+     (p[0]-p[1])+"kg",[p[0]+"kg",(p[0]-p[1]-1)+"kg",(p[0]+p[1])+"kg"],
+     p[0]+"-"+p[1]+"="+(p[0]-p[1])+"kg이다.",i+2);
+ });
+ /* 택트·UPH·OEE 변형 */
+ [[7200,1200],[14400,1800],[28800,3600]].forEach(function(p,i){
+   sfGenQ(2,19,"가동 "+sfNum(p[0])+"초에 "+sfNum(p[1])+"개 생산 시 택트 타임은?",(p[0]/p[1])+"초/개",
+     [(p[0]/p[1]*2)+"초/개",(p[0]/p[1]/2)+"초/개",(p[1]/p[0]*100)+"초/개"],
+     sfNum(p[0])+"/"+sfNum(p[1])+"="+(p[0]/p[1])+"초/개이다.",i);
+ });
+ [[8,450],[20,180],[6,600]].forEach(function(p,i){
+   sfGenQ(2,19,"사이클 타임 "+p[0]+"초 설비의 시간당 생산량은?",p[1]+"개/시간",
+     [(p[1]/2)+"개/시간",(p[1]*2)+"개/시간",(p[1]+60)+"개/시간"],
+     "3600/"+p[0]+"="+p[1]+"개/시간이다.",i+1);
+ });
+ [[85,92,97],[92,88,99],[78,95,96]].forEach(function(p,i){
+   var oee=p[0]*p[1]*p[2]/10000;
+   sfGenQ(2,19,"시간가동률 "+p[0]+"%, 성능가동률 "+p[1]+"%, 양품률 "+p[2]+"%의 설비종합효율은?",
+     sfNum(oee,1)+"%",[sfNum((p[0]+p[1]+p[2])/3,1)+"%",sfNum(oee+4,1)+"%",sfNum(oee-8,1)+"%"],
+     "세 비율의 곱 ≈ "+sfNum(oee,1)+"%이다.",i+2);
+ });
+ /* 저장 용량·ppm 변형 */
+ [[16,5,3600],[8,50,3600],[32,2,86400]].forEach(function(p,i){
+   var mb=p[0]*p[1]*p[2]*8/1048576;
+   sfGenQ(2,17,p[0]+"채널을 "+p[1]+"Hz, 채널당 8바이트로 "+sfNum(p[2])+"초 수집하면 용량은 약?",
+     sfNum(mb,1)+"MB",[sfNum(mb*2,1)+"MB",sfNum(mb/2,1)+"MB",sfNum(mb*8,1)+"MB"],
+     p[0]+"×"+p[1]+"×"+sfNum(p[2])+"×8바이트 ≈ "+sfNum(mb,1)+"MB이다.",i);
+ });
+ [[10,20000],[7,35000],[12,40000]].forEach(function(p,i){
+   var ppm=p[0]/p[1]*1000000;
+   sfGenQ(2,19,sfNum(p[1])+"개 중 불량 "+p[0]+"개의 불량률은?",sfNum(ppm)+"ppm",
+     [sfNum(ppm*10)+"ppm",sfNum(ppm/10)+"ppm",sfNum(ppm/100)+"ppm"],
+     p[0]+"/"+sfNum(p[1])+"×1,000,000="+sfNum(ppm)+"ppm이다.",i+1);
+ });
+})();
+</script>
+<script>
+"use strict";
+/* ---------- 공통: 저장 · 화면 전환 ---------- */
+function sfLoad(key,def){try{var v=localStorage.getItem(key);return v?JSON.parse(v):def;}catch(e){return def;}}
+function sfSave(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
+function sfEsc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+var sfTheory=sfLoad("sf_theory",{page:0,read:{}});
+var sfRecords=sfLoad("sf_records",{});
+function sfShowScreen(name){
+  document.body.setAttribute("data-screen",name);
+  if(name==="gate") sfGateMeta();
+  if(name==="theory") sfRenderBook();
+  if(name==="exam") sfExamEnter();
+  if(name==="sim"&&typeof resizeThree==="function") setTimeout(resizeThree,30);
+  window.scrollTo(0,0);
+}
+function sfGateMeta(){
+  var read=Object.keys(sfTheory.read||{}).length;
+  var el=document.getElementById("gateTheoryMeta");
+  if(el) el.textContent="읽은 장 "+read+" / "+SF_CHAPTERS.length+(sfTheory.page>0?" · 읽던 페이지 "+(sfTheory.page+1)+"쪽":"");
+  var rounds=Object.keys(sfRecords),best=null;
+  rounds.forEach(function(r){if(best==null||sfRecords[r].best>best)best=sfRecords[r].best;});
+  el=document.getElementById("gateExamMeta");
+  if(el) el.textContent=rounds.length?("응시 "+rounds.length+"회차 · 최고 평균 "+best+"점"):"응시 기록 없음";
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-goto]");
+  if(b) sfShowScreen(b.getAttribute("data-goto"));
+});
+
+/* ---------- 이론서 책 ---------- */
+var sfPages=[],sfChapterPage={},sfTocPage={};
+function sfFigHtml(ch,figNo){
+  var type=ch.fig[0],ctrl=SF_FIG_CTRL[type];
+  var html='<div class="fig-box"><div class="fig-svg" data-fig="'+type+'">'+SF_FIGS[type](ctrl?ctrl.val:undefined)+'</div>';
+  if(ctrl){
+    html+='<div class="fig-ctrl"><span>'+ctrl.label+'</span>'+
+      '<input type="range" data-fig-ctrl="'+type+'" min="'+ctrl.min+'" max="'+ctrl.max+'" step="'+ctrl.step+'" value="'+ctrl.val+'" aria-label="'+ctrl.label+'">'+
+      '<output>'+ctrl.fmt(ctrl.val)+'</output></div>';
+  }
+  html+='<div class="fig-cap">'+sfEsc(ch.fig[1])+'</div></div>';
+  return html;
+}
+function sfPracticeHtml(chIdx){
+  var pool=SF_Q.filter(function(q){return q[1]===chIdx;});
+  if(pool.length<3) pool=pool.concat(SF_Q.filter(function(q){return q[0]===SF_CHAPTERS[chIdx].s&&q[1]!==chIdx;}));
+  var qs=pool.slice(0,3),html='<h2>연습문제</h2><p>보기를 누르면 바로 정답과 해설을 확인할 수 있습니다. (출제기준 기반 예상·변형 문제)</p>';
+  qs.forEach(function(q,i){
+    html+='<div class="practice-q"><div class="pq-t">'+(i+1)+'. '+sfEsc(q[2])+'</div>';
+    q[3].forEach(function(opt,oi){
+      html+='<button type="button" class="pq-opt" data-ans="'+q[4]+'" data-oi="'+oi+'">'+"①②③④"[oi]+" "+sfEsc(opt)+'</button>';
+    });
+    html+='<div class="pq-exp"><b>정답 '+"①②③④"[q[4]]+'</b> — '+sfEsc(q[5])+'</div></div>';
+  });
+  return html;
+}
+function sfBuildPages(){
+  sfPages=[];sfChapterPage={};sfTocPage={};
+  sfPages.push({head:"스마트공장산업기사 필기",html:
+    '<div class="gate-kicker">SMART FACTORY ENGINEER</div><h1>스마트공장산업기사<br>필기 이론서</h1>'+
+    '<p class="lead">자동제어 · 네트워크 일반 · 스마트공장 시스템</p>'+
+    '<div class="cover-art">'+SF_FIGS.datacollect()+'</div>'+
+    '<p>Q-net 출제기준(2026.1.1~2028.12.31)의 세부항목을 20장으로 구성했습니다. 각 장마다 그림, 공식·핵심 박스, 자주 틀리는 포인트와 연습문제를 수록했습니다.</p>'+
+    '<p><b>합격기준:</b> 과목당 40점 이상, 전과목 평균 60점 이상 (객관식 60문항 · 90분)</p>'+
+    '<p>신설 종목이라 공개 기출이 적어, 수록 문제는 출제기준 기반 <b>예상·변형 문제</b>입니다.</p>'});
+  sfPages.push({head:"시험 안내",html:'<h1>시험 안내와 공부법</h1>'+
+    '<h2>출제기준과 과목 구성</h2><ul>'+
+    '<li><b>1과목 자동제어 (20문항)</b> — PLC제어특수모듈 프로그램 개발, HMI프로그램개발, 전기전자장치조립, 센서활용기술, 모터 제어</li>'+
+    '<li><b>2과목 네트워크 일반 (20문항)</b> — 응용SW 기초 기술 활용, 네트워크 보안 운영, NW 운영관리</li>'+
+    '<li><b>3과목 스마트공장 시스템 (20문항)</b> — 스마트센서활용설계, 로봇협업설계, 데이터 수집 장치 설치, 공기압제어, 제조 정보 시스템 설치</li></ul>'+
+    '<h2>합격 전략</h2><ul>'+
+    '<li>과목당 40점 미만이면 평균과 무관하게 불합격(과락)입니다. 세 과목을 고르게 공부하세요.</li>'+
+    '<li>계산 문제는 스케일링, 서브넷, 동기속도, 실린더 추력처럼 공식이 정해진 유형이 반복됩니다.</li>'+
+    '<li>실기 시뮬레이터에서 본 장비(센서·비전·로봇·공기압)가 1·3과목 개념과 직접 연결됩니다.</li>'+
+    '<li>이론서를 한 번 읽은 뒤 모의고사 20회로 시간 감각(90분/60문항)을 익히세요.</li></ul>'+
+    '<div class="key-box"><div class="kb-t">출처</div><p>Q-net 스마트공장산업기사 출제기준 (적용기간 2026.1.1~2028.12.31), 2026-12-27 확인. 수록 문제는 기출 복사가 아닌 예상·변형 문제입니다.</p></div>'});
+  SF_SUBJECTS.forEach(function(subj,si){
+    sfTocPage[si]=sfPages.length;
+    var toc='<h1>제'+(si+1)+'과목 '+subj.name+'</h1><p class="lead">'+sfEsc(subj.desc)+'</p><h2>목차</h2>';
+    SF_CHAPTERS.forEach(function(ch,ci){
+      if(ch.s!==si) return;
+      toc+='<button type="button" class="toc-item" data-chapter="'+ci+'"><span class="toc-no">'+(si+1)+'-'+(ci-SF_CHAPTERS.findIndex(function(c){return c.s===si;})+1)+'</span>'+
+        '<span>'+sfEsc(ch.t)+'</span><span class="toc-read" data-read-mark="'+ci+'"></span><span class="toc-pg" data-toc-page="'+ci+'"></span></button>';
+    });
+    sfPages.push({head:"제"+(si+1)+"과목 "+subj.name+" · 목차",html:toc,toc:si});
+    SF_CHAPTERS.forEach(function(ch,ci){
+      if(ch.s!==si) return;
+      var chNo=(si+1)+"-"+(ci-SF_CHAPTERS.findIndex(function(c){return c.s===si;})+1);
+      sfChapterPage[ci]=sfPages.length;
+      var a='<div class="gate-kicker">'+chNo+'장 · '+sfEsc(ch.sub)+'</div><h1>'+sfEsc(ch.t)+'</h1>'+
+        '<p class="lead">'+sfEsc(ch.intro)+'</p>'+sfFigHtml(ch);
+      ch.secs.slice(0,2).forEach(function(sec){
+        a+='<h2>'+sfEsc(sec[0])+'</h2><ul>'+sec[1].map(function(b){return '<li>'+sfEsc(b)+'</li>';}).join("")+'</ul>';
+      });
+      sfPages.push({head:"제"+(si+1)+"과목 "+subj.name,html:a,chapter:ci});
+      var b="";
+      ch.secs.slice(2).forEach(function(sec){
+        b+='<h2>'+sfEsc(sec[0])+'</h2><ul>'+sec[1].map(function(x){return '<li>'+sfEsc(x)+'</li>';}).join("")+'</ul>';
+      });
+      b+='<div class="key-box"><div class="kb-t">공식 · 핵심</div><div class="formula">'+sfEsc(ch.formula)+'</div><ul>'+
+        ch.key.map(function(k){return '<li>'+sfEsc(k)+'</li>';}).join("")+'</ul></div>';
+      b+='<div class="trap-box"><div class="kb-t">자주 틀리는 포인트</div><ul>'+
+        ch.trap.map(function(k){return '<li>'+sfEsc(k)+'</li>';}).join("")+'</ul></div>';
+      sfPages.push({head:chNo+"장 "+ch.t,html:b,chapter:ci});
+      sfPages.push({head:chNo+"장 "+ch.t+" · 연습문제",html:sfPracticeHtml(ci),chapter:ci});
+    });
+  });
+  /* 목차 페이지 번호 채우기 */
+  sfPages.forEach(function(p){
+    if(p.toc==null) return;
+    p.html=p.html.replace(/data-toc-page="(\d+)"><\/span>/g,function(m,ci){
+      return 'data-toc-page="'+ci+'">'+(sfChapterPage[ci]+1)+'쪽</span>';
+    });
+  });
+}
+function sfBookSpread(){return window.innerWidth>=900;}
+function sfRenderBook(){
+  if(!sfPages.length) sfBuildPages();
+  var spread=sfBookSpread();
+  var page=Math.max(0,Math.min(sfTheory.page||0,sfPages.length-1));
+  if(spread) page=page-(page%2);
+  sfTheory.page=page;
+  var idx=spread?[page,page+1].filter(function(i){return i<sfPages.length;}):[page];
+  var html="";
+  idx.forEach(function(i,k){
+    var p=sfPages[i];
+    var cls=spread?(k===0?"left":"right"):"single";
+    html+='<article class="book-page '+cls+'"><div class="bp-head"><span>'+sfEsc(p.head)+'</span><span>스마트공장산업기사 필기</span></div>'+
+      p.html+'<div class="bp-foot"><span>예상·변형 문제 수록</span><span>'+(i+1)+'쪽</span></div></article>';
+    if(spread&&k===0&&idx.length>1) html+='<div class="book-spine"></div>';
+    if(p.chapter!=null) sfTheory.read[p.chapter]=1;
+  });
+  document.getElementById("bookSpread").innerHTML=html;
+  document.getElementById("bookStage").scrollTop=0;
+  var info=document.getElementById("bookPageInfo");
+  info.textContent=spread?(page+1)+"–"+Math.min(page+2,sfPages.length)+" / "+sfPages.length+"쪽":(page+1)+" / "+sfPages.length+"쪽";
+  document.getElementById("btnBookPrev").disabled=page<=0;
+  document.getElementById("btnBookNext").disabled=page+(spread?2:1)>=sfPages.length;
+  document.querySelectorAll("[data-read-mark]").forEach(function(el){
+    el.textContent=sfTheory.read[el.getAttribute("data-read-mark")]?"읽음 ✓":"";
+  });
+  sfSave("sf_theory",sfTheory);
+}
+function sfBookMove(dir){
+  var step=sfBookSpread()?2:1;
+  sfTheory.page=Math.max(0,Math.min((sfTheory.page||0)+dir*step,sfPages.length-1));
+  sfRenderBook();
+}
+document.getElementById("btnBookPrev").addEventListener("click",function(){sfBookMove(-1);});
+document.getElementById("btnBookNext").addEventListener("click",function(){sfBookMove(1);});
+document.getElementById("btnBookToc").addEventListener("click",function(){
+  if(!sfPages.length) sfBuildPages();
+  sfTheory.page=sfTocPage[0];sfRenderBook();
+});
+document.getElementById("bookSpread").addEventListener("click",function(e){
+  var toc=e.target.closest("[data-chapter]");
+  if(toc){sfTheory.page=sfChapterPage[toc.getAttribute("data-chapter")];sfRenderBook();return;}
+  var opt=e.target.closest(".pq-opt");
+  if(opt){
+    var box=opt.closest(".practice-q"),ans=+opt.getAttribute("data-ans"),oi=+opt.getAttribute("data-oi");
+    box.classList.add("answered");
+    box.querySelectorAll(".pq-opt").forEach(function(o){
+      o.classList.remove("correct","wrong");
+      if(+o.getAttribute("data-oi")===ans) o.classList.add("correct");
+    });
+    if(oi!==ans) opt.classList.add("wrong");
+  }
+});
+document.getElementById("bookSpread").addEventListener("input",function(e){
+  var ctrl=e.target.closest("[data-fig-ctrl]");
+  if(!ctrl) return;
+  var type=ctrl.getAttribute("data-fig-ctrl"),val=parseFloat(ctrl.value);
+  var box=ctrl.closest(".fig-box");
+  box.querySelector(".fig-svg").innerHTML=SF_FIGS[type](val);
+  box.querySelector("output").textContent=SF_FIG_CTRL[type].fmt(val);
+});
+var sfResizeT=null;
+window.addEventListener("resize",function(){
+  clearTimeout(sfResizeT);
+  sfResizeT=setTimeout(function(){
+    if(document.body.getAttribute("data-screen")==="theory") sfRenderBook();
+  },180);
+});
+</script>
+<script>
+"use strict";
+/* ---------- 모의고사 ---------- */
+function sfRng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function sfShuffle(arr,rng){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function sfBuildExam(round){
+  var rng=sfRng(round*7919+105506),qs=[];
+  for(var s=0;s<3;s++){
+    var pool=SF_Q.filter(function(q){return q[0]===s;});
+    var picked=sfShuffle(pool,rng).slice(0,20);
+    picked.forEach(function(q){
+      var order=sfShuffle([0,1,2,3],rng);
+      qs.push({s:s,ch:q[1],text:q[2],opts:order.map(function(i){return q[3][i];}),
+        ans:order.indexOf(q[4]),exp:q[5]});
+    });
+  }
+  return qs;
+}
+var sfExam=null,sfExamView="list",sfTimerInt=null;
+function sfExamEnter(){
+  if(sfExam&&!sfExam.submitted){sfRenderPaper();}
+  else if(sfExam&&sfExam.submitted&&sfExamView==="result"){sfRenderResult();}
+  else sfRenderExamList();
+}
+function sfExamBar(mode){
+  document.getElementById("examTimer").hidden=mode!=="paper";
+  document.getElementById("btnExamSubmit").hidden=mode!=="paper";
+  document.getElementById("btnExamList").hidden=mode==="list";
+  document.getElementById("examBarTitle").textContent=
+    mode==="list"?"스마트공장산업기사 필기 모의고사":
+    "스마트공장산업기사 필기 모의고사 제"+sfExam.round+"회"+(mode==="result"?" 채점·해설":"");
+}
+function sfRenderExamList(){
+  sfExamView="list";sfExamBar("list");
+  var draft=sfLoad("sf_draft",null);
+  var html='<div class="exam-wrap"><div class="exam-intro">'+
+    '<b>시험 안내</b> — 객관식 60문항(과목별 20문항), 제한시간 90분. 합격기준은 <b>과목당 40점 이상, 전과목 평균 60점 이상</b>입니다.<br>'+
+    '출제기준: Q-net 스마트공장산업기사 (적용기간 2026.1.1~2028.12.31). 신설 종목이라 공개 기출이 적어, 본 모의고사는 출제기준 세부항목 기반 <b>예상·변형 문제</b>로 구성했습니다. 회차마다 문항 구성과 보기 순서가 다릅니다.<br>'+
+    '응시 중 대문으로 이동해도 답안과 남은 시간이 보존됩니다.</div><div class="round-grid">';
+  for(var r=1;r<=20;r++){
+    var rec=sfRecords[r];
+    html+='<button type="button" class="round-card" data-round="'+r+'"><h3>제'+r+'회</h3>'+
+      '<span class="rc-meta">60문항 · 90분<br>자동제어 20 · 네트워크 일반 20 · 스마트공장 시스템 20</span>';
+    if(draft&&draft.round===r&&!draft.submitted)
+      html+='<span class="rc-draft">응시 중 — 이어풀기 (답한 문항 '+draft.answers.filter(function(a){return a!=null;}).length+'/60)</span>';
+    if(rec) html+='<span class="rc-best">최고 평균 '+rec.best+'점 · 최근 '+rec.last+'점 '+
+      (rec.pass?'<span class="rc-pass">합격</span>':'<span class="rc-fail">불합격</span>')+' · 응시 '+rec.attempts+'회</span>';
+    else html+='<span class="rc-meta">아직 응시하지 않음</span>';
+    html+='</button>';
+  }
+  html+='</div></div>';
+  document.getElementById("examBody").innerHTML=html;
+  document.getElementById("screenExam").scrollTop=0;
+}
+function sfStartExam(round){
+  var draft=sfLoad("sf_draft",null);
+  if(draft&&draft.round===round&&!draft.submitted&&draft.endAt>Date.now()){
+    sfExam={round:round,qs:sfBuildExam(round),answers:draft.answers,endAt:draft.endAt,
+      name:draft.name||"",num:draft.num||"",submitted:false};
+  }else{
+    sfExam={round:round,qs:sfBuildExam(round),answers:new Array(60).fill(null),
+      endAt:Date.now()+90*60*1000,name:"",num:"",submitted:false};
+    sfSaveDraft();
+  }
+  sfRenderPaper();
+}
+function sfSaveDraft(){
+  if(!sfExam||sfExam.submitted) return;
+  sfSave("sf_draft",{round:sfExam.round,answers:sfExam.answers,endAt:sfExam.endAt,
+    name:sfExam.name,num:sfExam.num,submitted:false});
+}
+function sfRenderPaper(){
+  sfExamView="paper";sfExamBar("paper");
+  var html='<div class="exam-layout"><div class="paper">'+
+    '<div class="paper-head"><div class="ph-kicker">국가기술자격 필기시험 모의고사</div>'+
+    '<h1>스마트공장산업기사 필기 모의고사 제'+sfExam.round+'회</h1>'+
+    '<div class="ph-sub">객관식 60문항 · 제한시간 1시간 30분 · 과목당 40점·평균 60점 합격</div></div>'+
+    '<div class="paper-meta"><label>수험번호 <input id="examNum" type="text" value="'+sfEsc(sfExam.num)+'" placeholder="예: 20260001"></label>'+
+    '<label>성명 <input id="examName" type="text" value="'+sfEsc(sfExam.name)+'" placeholder="이름"></label>'+
+    '<span>제'+sfExam.round+'회 · 예상·변형 문제</span></div>'+
+    '<div class="paper-notice"><b>유의사항</b>'+
+    '1. 문항마다 보기 ①②③④ 중 가장 알맞은 하나를 선택하세요. 보기를 누르면 오른쪽 OMR 답안지에 자동 마킹됩니다.<br>'+
+    '2. 미답 문항은 노란색으로 표시됩니다. 제출 전 미답 여부를 확인하세요.<br>'+
+    '3. 제한시간이 끝나면 자동 제출됩니다. 응시 중 대문으로 이동해도 답안과 남은 시간은 보존됩니다.</div>';
+  var qi=0;
+  SF_SUBJECTS.forEach(function(subj,si){
+    html+='<div class="subj-head"><span>제'+(si+1)+'과목 '+subj.name+'</span><small>20문항 · '+(si*20+1)+'~'+(si*20+20)+'번</small></div><div class="q-grid">';
+    for(var k=0;k<20;k++,qi++){
+      var q=sfExam.qs[qi],picked=sfExam.answers[qi];
+      html+='<div class="exam-q'+(picked==null?" unanswered":"")+'" id="eq-'+qi+'">'+
+        '<div class="eq-t"><span class="eq-no">'+(qi+1)+'.</span>'+sfEsc(q.text)+'</div>';
+      q.opts.forEach(function(opt,oi){
+        html+='<button type="button" class="eq-opt'+(picked===oi?" picked":"")+'" data-q="'+qi+'" data-oi="'+oi+'">'+
+          '<span class="mark"></span><span>'+"①②③④"[oi]+" "+sfEsc(opt)+'</span></button>';
+      });
+      html+='</div>';
+    }
+    html+='</div>';
+  });
+  html+='</div><aside class="omr" aria-label="OMR 답안지"><h3>답 안 지</h3>'+
+    '<div class="omr-sub">제'+sfExam.round+'회 · <span id="omrCount"></span></div><div class="omr-grid">';
+  for(var i=0;i<60;i++){
+    html+='<div class="omr-cell'+(sfExam.answers[i]==null?" unanswered":"")+'" data-omr-cell="'+i+'">'+
+      '<span class="omr-no" data-goto-q="'+i+'">'+(i+1)+'</span>';
+    for(var o=0;o<4;o++)
+      html+='<button type="button" data-omr-q="'+i+'" data-omr-oi="'+o+'" class="'+(sfExam.answers[i]===o?"on":"")+'" aria-label="'+(i+1)+'번 '+(o+1)+'번 보기">'+(o+1)+'</button>';
+    html+='</div>';
+  }
+  html+='</div><div class="omr-legend">분홍색 칸은 미답 문항입니다. 문항 번호를 누르면 해당 문제로 이동합니다. OMR에서 직접 마킹해도 시험지에 반영됩니다.</div></aside></div>';
+  document.getElementById("examBody").innerHTML=html;
+  sfOmrCount();sfTickTimer();
+  clearInterval(sfTimerInt);
+  sfTimerInt=setInterval(sfTickTimer,500);
+}
+function sfOmrCount(){
+  var n=sfExam.answers.filter(function(a){return a!=null;}).length;
+  var el=document.getElementById("omrCount");
+  if(el) el.textContent="답한 문항 "+n+" / 60"+(n<60?" · 미답 "+(60-n):" · 전 문항 완료");
+}
+function sfTickTimer(){
+  if(!sfExam||sfExam.submitted) return;
+  var left=Math.max(0,sfExam.endAt-Date.now());
+  var el=document.getElementById("examTimer");
+  if(el){
+    var sec=Math.ceil(left/1000);
+    el.textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
+    el.classList.toggle("low",left<5*60*1000);
+  }
+  if(left<=0&&sfExamView==="paper") sfSubmitExam(true);
+}
+function sfMark(qi,oi){
+  sfExam.answers[qi]=oi;sfSaveDraft();
+  var qEl=document.getElementById("eq-"+qi);
+  if(qEl){
+    qEl.classList.remove("unanswered");
+    qEl.querySelectorAll(".eq-opt").forEach(function(o){
+      o.classList.toggle("picked",+o.getAttribute("data-oi")===oi);
+    });
+  }
+  var cell=document.querySelector('[data-omr-cell="'+qi+'"]');
+  if(cell){
+    cell.classList.remove("unanswered");
+    cell.querySelectorAll("button").forEach(function(b){
+      b.classList.toggle("on",+b.getAttribute("data-omr-oi")===oi);
+    });
+  }
+  sfOmrCount();
+}
+function sfSubmitExam(auto){
+  if(!sfExam||sfExam.submitted) return;
+  sfExam.submitted=true;clearInterval(sfTimerInt);
+  sfSave("sf_draft",null);
+  var perSubj=[0,0,0],correct=0;
+  sfExam.qs.forEach(function(q,i){
+    if(sfExam.answers[i]===q.ans){perSubj[q.s]++;correct++;}
+  });
+  var scores=perSubj.map(function(c){return c*5;});
+  var avg=Math.round((scores[0]+scores[1]+scores[2])/3*10)/10;
+  var failSubj=scores.some(function(sc){return sc<40;});
+  var pass=!failSubj&&avg>=60;
+  sfExam.result={scores:scores,avg:avg,pass:pass,failSubj:failSubj,correct:correct,auto:!!auto};
+  var rec=sfRecords[sfExam.round]||{best:0,last:0,pass:false,attempts:0};
+  rec.best=Math.max(rec.best,avg);rec.last=avg;rec.pass=pass;rec.attempts++;
+  rec.date=new Date().toISOString().slice(0,10);
+  sfRecords[sfExam.round]=rec;sfSave("sf_records",sfRecords);
+  sfRenderResult();
+}
+function sfRenderResult(){
+  sfExamView="result";sfExamBar("result");
+  var r=sfExam.result;
+  var html='<div class="exam-wrap"><div class="result-card">'+
+    '<h2>제'+sfExam.round+'회 채점 결과'+(sfExam.name?' — '+sfEsc(sfExam.name):'')+'</h2>'+
+    '<div style="color:var(--sub)">'+(r.auto?"제한시간 종료로 자동 제출되었습니다. ":"")+'맞힌 문항 '+r.correct+' / 60</div>'+
+    '<div class="score-row">';
+  SF_SUBJECTS.forEach(function(subj,si){
+    html+='<div class="score-cell '+(r.scores[si]<40?"bad":"good")+'"><div class="sc-lab">제'+(si+1)+'과목 '+subj.name+'</div>'+
+      '<div class="sc-val">'+r.scores[si]+'점</div><div class="sc-sub">'+(r.scores[si]/5)+' / 20문항'+(r.scores[si]<40?" · 과락":"")+'</div></div>';
+  });
+  html+='<div class="score-cell '+(r.avg>=60?"good":"bad")+'"><div class="sc-lab">전과목 평균</div>'+
+    '<div class="sc-val">'+r.avg+'점</div><div class="sc-sub">합격 기준 60점</div></div></div>'+
+    '<div class="pass-banner '+(r.pass?"pass":"fail")+'">'+
+    (r.pass?"합격입니다 — 과목당 40점 이상, 평균 60점 이상을 모두 충족했습니다.":
+      "불합격입니다 — "+(r.failSubj?"40점 미만 과목(과락)이 있습니다.":"")+(r.avg<60?" 평균이 60점에 못 미칩니다.":""))+'</div>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">'+
+    '<button class="ghost-btn" type="button" id="btnWrongOnly">오답만 보기</button>'+
+    '<button class="ghost-btn" type="button" id="btnRetry">같은 회차 다시 풀기</button>'+
+    '<button class="submit-btn" type="button" id="btnResultList">모의고사 목록</button></div></div>'+
+    '<div class="paper" style="padding:26px 30px"><div class="paper-head"><h1 style="font-size:21px">해설지 — 제'+sfExam.round+'회</h1>'+
+    '<div class="ph-sub">정답은 초록색, 내가 고른 오답은 분홍색으로 표시됩니다</div></div><div id="expList">';
+  sfExam.qs.forEach(function(q,i){
+    var mine=sfExam.answers[i],ok=mine===q.ans;
+    html+='<div class="exp-q" data-exp="'+(ok?"ok":"no")+'"><div class="eq-t">'+(i+1)+'. ['+SF_SUBJECTS[q.s].name+'] '+sfEsc(q.text)+
+      ' <span class="exp-verdict '+(ok?"ok":"no")+'">'+(ok?"정답":"오답")+'</span></div>';
+    q.opts.forEach(function(opt,oi){
+      var cls=oi===q.ans?"ans":(oi===mine?"mine-wrong":"");
+      html+='<div class="exp-opt '+cls+'">'+"①②③④"[oi]+" "+sfEsc(opt)+
+        (oi===q.ans?" ✓ 정답":(oi===mine?" ← 내 답":""))+'</div>';
+    });
+    if(mine==null) html+='<div class="exp-opt mine-wrong">미답 문항</div>';
+    html+='<div class="exp-body"><b>해설</b> — '+sfEsc(q.exp)+'</div></div>';
+  });
+  html+='</div></div></div>';
+  document.getElementById("examBody").innerHTML=html;
+  document.getElementById("screenExam").scrollTop=0;
+  var wrongOnly=false;
+  document.getElementById("btnWrongOnly").addEventListener("click",function(){
+    wrongOnly=!wrongOnly;
+    this.textContent=wrongOnly?"전체 보기":"오답만 보기";
+    document.querySelectorAll(".exp-q").forEach(function(el){
+      el.style.display=(wrongOnly&&el.getAttribute("data-exp")==="ok")?"none":"";
+    });
+  });
+  document.getElementById("btnRetry").addEventListener("click",function(){
+    sfSave("sf_draft",null);sfExam=null;sfStartExam(sfExamRoundKeep);
+  });
+  document.getElementById("btnResultList").addEventListener("click",sfRenderExamList);
+}
+var sfExamRoundKeep=1;
+document.getElementById("examBody").addEventListener("click",function(e){
+  var card=e.target.closest("[data-round]");
+  if(card){sfExamRoundKeep=+card.getAttribute("data-round");sfStartExam(sfExamRoundKeep);return;}
+  var opt=e.target.closest(".eq-opt");
+  if(opt){sfMark(+opt.getAttribute("data-q"),+opt.getAttribute("data-oi"));return;}
+  var omr=e.target.closest("[data-omr-q]");
+  if(omr){sfMark(+omr.getAttribute("data-omr-q"),+omr.getAttribute("data-omr-oi"));return;}
+  var go=e.target.closest("[data-goto-q]");
+  if(go){
+    var el=document.getElementById("eq-"+go.getAttribute("data-goto-q"));
+    if(el) el.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+});
+document.getElementById("examBody").addEventListener("input",function(e){
+  if(!sfExam) return;
+  if(e.target.id==="examName"){sfExam.name=e.target.value;sfSaveDraft();}
+  if(e.target.id==="examNum"){sfExam.num=e.target.value;sfSaveDraft();}
+});
+document.getElementById("btnExamList").addEventListener("click",sfRenderExamList);
+var sfModalCb=null;
+function sfConfirm(title,text,okLabel,cb){
+  document.getElementById("modalTitle").textContent=title;
+  document.getElementById("modalText").innerHTML=text;
+  document.getElementById("modalOk").textContent=okLabel;
+  document.getElementById("modalBack").classList.add("on");
+  sfModalCb=cb;
+}
+document.getElementById("modalCancel").addEventListener("click",function(){
+  document.getElementById("modalBack").classList.remove("on");sfModalCb=null;
+});
+document.getElementById("modalOk").addEventListener("click",function(){
+  document.getElementById("modalBack").classList.remove("on");
+  if(sfModalCb) sfModalCb();sfModalCb=null;
+});
+document.getElementById("btnExamSubmit").addEventListener("click",function(){
+  if(!sfExam||sfExam.submitted) return;
+  var unanswered=sfExam.answers.filter(function(a){return a==null;}).length;
+  sfConfirm("제출하시겠습니까?",
+    unanswered?("미답 문항이 <b>"+unanswered+"개</b> 있습니다. 미답은 오답으로 처리됩니다. 그래도 제출할까요?"):
+      "전 문항에 답했습니다. 제출하면 바로 채점과 해설을 볼 수 있습니다.",
+    "제출",function(){sfSubmitExam(false);});
+});
+/* 검증용 노출 */
+window.__SF={subjects:SF_SUBJECTS,chapters:SF_CHAPTERS,bank:SF_Q,buildExam:sfBuildExam,
+  validate:function(){
+    var out={bank:SF_Q.length,perSubject:[0,0,0],rounds:[],problems:[]};
+    SF_Q.forEach(function(q,i){
+      out.perSubject[q[0]]++;
+      if(q[3].length!==4) out.problems.push("bank "+i+" options");
+      if(new Set(q[3]).size!==4) out.problems.push("bank "+i+" dup options: "+q[2]);
+      if(q[4]<0||q[4]>3) out.problems.push("bank "+i+" answer");
+      if(!q[5]) out.problems.push("bank "+i+" no explanation");
+    });
+    var prev=null;
+    for(var r=1;r<=20;r++){
+      var qs=sfBuildExam(r),per=[0,0,0],texts={};
+      qs.forEach(function(q){
+        per[q.s]++;
+        if(texts[q.text]) out.problems.push("round "+r+" dup question");
+        texts[q.text]=1;
+        if(new Set(q.opts).size!==4) out.problems.push("round "+r+" dup options");
+        if(!q.exp) out.problems.push("round "+r+" no explanation");
+      });
+      var overlap=prev?qs.filter(function(q){return prev[q.text];}).length:0;
+      out.rounds.push({round:r,perSubject:per,total:qs.length,overlapWithPrev:overlap});
+      prev=texts;
+    }
+    return out;
+  }};
+sfGateMeta();
 </script>
 </body>
